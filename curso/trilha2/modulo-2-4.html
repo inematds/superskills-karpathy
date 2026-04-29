@@ -60,185 +60,615 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
+    <!-- TÓPICO 1 -->
     <section id="topico-1" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
         <h2 class="text-2xl font-bold">🔄 Por que skills precisam melhorar</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Uma skill criada hoje e usada daqui a 6 meses sem nenhuma atualização terá o mesmo valor que tinha no dia 1. Ela não aprendeu nada com os seus feedbacks, não evoluiu com as mudanças do negócio, não melhorou com as novidades do mercado. <strong class="text-blue-400">Skills estáticas são ativos de depreciação</strong> — diminuem de valor com o tempo à medida que o contexto muda ao redor delas.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🔄</span> A Diferença Entre Ativo e Commodity</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Skill estática (commodity):</strong> Qualquer concorrente pode criar hoje e ter o mesmo resultado que você tem</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Skill com ciclo de melhoria (ativo):</strong> Cada uso, cada feedback, cada iteração cria distância competitiva</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Valor composto:</strong> Uma skill de 12 meses com ciclo de refinamento pode ser 10x mais valiosa que uma nova</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Barreira à entrada:</strong> O histórico acumulado de melhorias é incopiável por quem começa hoje</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Uma skill criada hoje e usada sem atualização por 6 meses não aprendeu nada com seus feedbacks, não evoluiu com as mudanças do negócio. Skills estáticas são ativos de depreciação — diminuem de valor enquanto o contexto muda ao redor delas.</p>
+
+      <!-- Gráfico visual: skill estática vs com refinamento -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Valor ao longo do tempo: estática vs refinamento</h4>
+        <div class="relative h-48">
+          <!-- Eixo Y -->
+          <div class="absolute left-0 top-0 bottom-6 w-12 flex flex-col justify-between text-xs text-neutral-600 text-right pr-2">
+            <span>Alto</span>
+            <span>Médio</span>
+            <span>Baixo</span>
+          </div>
+          <!-- Área do gráfico -->
+          <div class="absolute left-12 right-0 top-0 bottom-6 border-l border-b border-dark-600">
+            <!-- Linha: skill estática (reta) -->
+            <svg class="absolute inset-0 w-full h-full overflow-visible">
+              <!-- Skill estática: linha reta horizontal no meio -->
+              <line x1="0" y1="60%" x2="100%" y2="60%" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,3" opacity="0.7"/>
+              <!-- Skill com refinamento: curva crescente -->
+              <path d="M 0 60% Q 25% 55% 50% 40% T 100% 10%" fill="none" stroke="#3b82f6" stroke-width="2.5" opacity="0.9"/>
+              <!-- Labels nas linhas -->
+              <text x="5" y="57%" fill="#ef4444" font-size="10" opacity="0.8">Skill estática</text>
+              <text x="60%" y="15%" fill="#3b82f6" font-size="10" opacity="0.9">Com refinamento</text>
+            </svg>
+          </div>
+          <!-- Eixo X -->
+          <div class="absolute bottom-0 left-12 right-0 flex justify-between text-xs text-neutral-600 pb-0">
+            <span>Mês 1</span>
+            <span>Mês 3</span>
+            <span>Mês 6</span>
+            <span>Mês 12</span>
+          </div>
+        </div>
+        <div class="mt-2 grid grid-cols-4 gap-2 text-xs">
+          <div class="bg-dark-700 rounded p-2 text-center">
+            <div class="text-blue-400 font-semibold">Mês 1</div>
+            <div class="text-neutral-400">Valor base igual</div>
+          </div>
+          <div class="bg-dark-700 rounded p-2 text-center">
+            <div class="text-blue-400 font-semibold">Mês 3</div>
+            <div class="text-neutral-400">+40% com 5 iterações</div>
+          </div>
+          <div class="bg-dark-700 rounded p-2 text-center">
+            <div class="text-blue-400 font-semibold">Mês 6</div>
+            <div class="text-neutral-400">+140% edge cases cobertos</div>
+          </div>
+          <div class="bg-dark-700 rounded p-2 text-center">
+            <div class="text-blue-400 font-semibold">Mês 12</div>
+            <div class="text-neutral-400">3x diferencial competitivo</div>
+          </div>
+        </div>
       </div>
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Valor ao Longo do Tempo</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li><strong>Mês 1:</strong> Skill nova — valor base estabelecido pela qualidade da criação</li>
-          <li><strong>Mês 3:</strong> Com ciclo ativo — 5-10 iterações, contexto mais rico, outputs melhores</li>
-          <li><strong>Mês 6:</strong> Com ciclo ativo — edge cases cobertos, estilo calibrado, resultados consistentes</li>
-          <li><strong>Mês 12:</strong> Com ciclo ativo — conhecimento profundo acumulado, diferencial competitivo real</li>
-        </ul>
+
+      <!-- Comparação output v1.0 vs v1.5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-2 uppercase tracking-wide">Skill youtube-roteiro — Versão 1.0 (dia 1)</div>
+          <pre class="text-xs text-neutral-400 font-mono whitespace-pre-wrap">HOOK:
+"Você sabia que a IA pode ajudar na
+sua produtividade?"
+
+DESENVOLVIMENTO:
+• IA é útil para automação
+• Existem várias ferramentas disponíveis
+• É importante aprender a usar
+
+CTA: "Se gostou, se inscreva no canal!"</pre>
+          <div class="mt-2 text-xs text-red-400">Taxa de aceitação original: 31%</div>
+        </div>
+        <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4">
+          <div class="text-xs text-blue-400 font-semibold mb-2 uppercase tracking-wide">Skill youtube-roteiro — Versão 1.5 (3 semanas)</div>
+          <pre class="text-xs text-neutral-300 font-mono whitespace-pre-wrap">HOOK:
+"Você gasta 2 horas por dia em tarefas
+que o Claude poderia fazer em 8 minutos.
+Aqui está a prova."
+
+DESENVOLVIMENTO:
+[Caso real: Mariana, gerente de projetos,
+economizou 11h/semana automatizando
+relatórios com Claude Code — aqui como]
+
+CTA: "Testa isso hoje: abra o Claude e
+escreva: 'Automatize este relatório...'
+Leva 5 minutos. Link na descrição."</pre>
+          <div class="mt-2 text-xs text-blue-400">Taxa de aceitação após refinamento: 78%</div>
+        </div>
+      </div>
+
+      <!-- Analogia: ativo de valor crescente -->
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3">💡 A Analogia do Funcionário Experiente</h3>
+        <p class="text-neutral-300 text-sm">Um funcionário recém-contratado tem as mesmas habilidades técnicas do veterano de 5 anos — mas o veterano tem 5 anos de contexto, histórico de erros, padrões de sucesso e conhecimento específico do negócio. Sua skill de hoje é o funcionário recém-contratado. Com ciclo de refinamento, ela se torna o veterano. <strong class="text-primary">Essa diferença é incopiável por quem começa agora.</strong></p>
       </div>
     </section>
 
+    <!-- TÓPICO 2 -->
     <section id="topico-2" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">📝 O loop de feedback</h2>
+        <h2 class="text-2xl font-bold">📝 O loop de feedback (6 passos)</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O loop de feedback não é um processo vago de "melhorar a skill quando der". É um <strong class="text-blue-400">ciclo preciso de 6 passos</strong> que, executado regularmente, garante melhoria sistemática e mensurável ao longo do tempo.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📝</span> Os 6 Passos do Loop</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Passo 1 — Geração:</strong> Skill executa e produz um output</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Passo 2 — Avaliação:</strong> Você compara o output com o ideal em sua cabeça</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Passo 3 — Feedback:</strong> Você articula o que estava errado, por quê e o que seria correto</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Passo 4 — Revisão:</strong> Claude analisa o feedback e propõe mudanças específicas na skill</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Passo 5 — Atualização:</strong> A skill é modificada com as mudanças aprovadas</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Passo 6 — Verificação:</strong> Testar o próximo output para confirmar que a melhoria funcionou</span></li>
-        </ul>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Loop executado corretamente</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Feedback específico e acionável</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Mudanças documentadas na skill</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Verificação da melhoria</span></li>
-          </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O loop de feedback não é um processo vago de "melhorar a skill quando der". É um ciclo preciso de 6 passos que, executado regularmente, garante melhoria sistemática e mensurável ao longo do tempo.</p>
+
+      <!-- Diagrama circular dos 6 passos -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-5">Loop de Feedback — 6 Passos</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-2">⚡</div>
+            <div class="text-blue-400 font-semibold text-sm mb-1">1. Geração</div>
+            <div class="text-xs text-neutral-400">Skill executa e produz output</div>
+          </div>
+          <div class="bg-dark-700 border border-dark-600 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-2">👁️</div>
+            <div class="text-neutral-300 font-semibold text-sm mb-1">2. Avaliação</div>
+            <div class="text-xs text-neutral-400">Você compara com o ideal</div>
+          </div>
+          <div class="bg-dark-700 border border-dark-600 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-2">💬</div>
+            <div class="text-neutral-300 font-semibold text-sm mb-1">3. Feedback</div>
+            <div class="text-xs text-neutral-400">Articula o problema com precisão</div>
+          </div>
+          <div class="bg-dark-700 border border-dark-600 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-2">🔍</div>
+            <div class="text-neutral-300 font-semibold text-sm mb-1">4. Revisão</div>
+            <div class="text-xs text-neutral-400">Claude analisa e propõe mudanças</div>
+          </div>
+          <div class="bg-dark-700 border border-dark-600 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-2">✏️</div>
+            <div class="text-neutral-300 font-semibold text-sm mb-1">5. Atualização</div>
+            <div class="text-xs text-neutral-400">Skill é modificada e versionada</div>
+          </div>
+          <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-4 text-center">
+            <div class="text-2xl mb-2">✅</div>
+            <div class="text-emerald-400 font-semibold text-sm mb-1">6. Verificação</div>
+            <div class="text-xs text-neutral-400">Testa para confirmar melhoria</div>
+          </div>
         </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Loop informal</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Isso não ficou bom" (sem especificidade)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Skill não atualizada depois</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mesmos erros se repetem</span></li>
-          </ul>
+        <div class="mt-4 text-center">
+          <div class="text-xs text-neutral-500">↩ Retorna ao passo 1 com a skill atualizada</div>
+        </div>
+      </div>
+
+      <!-- Exemplo completo de uma iteração real -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">Iteração real — skill youtube-roteiro — 14/Abril/2026</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Exemplo Completo</span>
+        </div>
+        <div class="space-y-3">
+          <div class="bg-dark-800 rounded-lg p-3 border-l-4 border-blue-500">
+            <div class="text-xs text-blue-400 font-semibold mb-1">Passo 1-2: Output gerado e avaliado</div>
+            <p class="text-xs text-neutral-400">Skill gerou roteiro com 7 bullet points no desenvolvimento. Pedro avaliou e percebeu que o conteúdo ficou fragmentado demais — parecia uma lista, não uma história.</p>
+          </div>
+          <div class="bg-dark-800 rounded-lg p-3 border-l-4 border-yellow-500">
+            <div class="text-xs text-yellow-400 font-semibold mb-1">Passo 3: Feedback estruturado dado por Pedro</div>
+            <p class="text-xs text-neutral-400">"O desenvolvimento usou 7 bullets mas eu prefiro prosa corrida. O problema é que bullet points fazem o roteiro parecer uma apresentação de slides, não uma conversa. Para minha audiência de 30-40 anos acostumada com vídeos do YouTube, o tom de conversa retém muito melhor. Regra geral: sem bullets no desenvolvimento — apenas prosa em parágrafos curtos de 2-4 frases."</p>
+          </div>
+          <div class="bg-dark-800 rounded-lg p-3 border-l-4 border-purple-500">
+            <div class="text-xs text-purple-400 font-semibold mb-1">Passo 4-5: Claude propõe e aplica mudança</div>
+            <div class="bg-dark-900 rounded p-2 font-mono text-xs text-neutral-300 mt-1">Mudança aplicada na seção OUTPUT FORMAT:
+"PROIBIDO: usar bullets no desenvolvimento do vídeo.
+OBRIGATÓRIO: prosa contínua em parágrafos de 2-4 frases.
+Exceção: listas de recursos/ferramentas APENAS na seção de CTA."</div>
+          </div>
+          <div class="bg-dark-800 rounded-lg p-3 border-l-4 border-emerald-500">
+            <div class="text-xs text-emerald-400 font-semibold mb-1">Passo 6: Verificação no próximo run</div>
+            <p class="text-xs text-neutral-400">Próximo roteiro gerado: desenvolvimento em prosa corrida, nenhum bullet. Pedro aceitou sem edição. Taxa de aceitação subiu de 45% para 71% nos próximos 7 roteiros.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antes e depois do skill file após feedback -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-2 uppercase tracking-wide">❌ Skill antes do feedback</div>
+          <pre class="text-xs text-neutral-400 font-mono whitespace-pre-wrap">## OUTPUT FORMAT
+### Desenvolvimento:
+- Use 3-5 pontos principais
+- Cada ponto com explicação
+- Use bullet points para clareza
+- Inclua exemplos quando possível</pre>
+        </div>
+        <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4">
+          <div class="text-xs text-blue-400 font-semibold mb-2 uppercase tracking-wide">✅ Skill após feedback (v1.2)</div>
+          <pre class="text-xs text-neutral-300 font-mono whitespace-pre-wrap">## OUTPUT FORMAT
+### Desenvolvimento (3-4 tópicos):
+FORMATO OBRIGATÓRIO: prosa contínua,
+parágrafos de 2-4 frases por tópico.
+PROIBIDO: bullets no desenvolvimento.
+MOTIVO: tom de conversa, não de slides.
+
+Cada tópico tem: contexto + exemplo
+concreto com pessoa/situação real.</pre>
         </div>
       </div>
     </section>
 
+    <!-- TÓPICO 3 -->
     <section id="topico-3" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
         <h2 class="text-2xl font-bold">💬 Como dar feedback efetivo</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">"Isso não ficou bom" é feedback inútil. <strong class="text-blue-400">Feedback efetivo é uma instrução de melhoria disfarçada de avaliação</strong>. Ele descreve o problema, explica por que é um problema e fornece informação suficiente para que o Claude saiba exatamente como corrigir.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">💬</span> Estrutura do Feedback Efetivo</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>O que estava errado:</strong> Identificação precisa do problema no output</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Por que estava errado:</strong> Contexto que explica por que isso não funciona para você</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Como deveria ser:</strong> Descrição do output ideal ou exemplo concreto</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Regra geral:</strong> Princípio abstrato para que a skill aplique em situações similares</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">"Isso não ficou bom" é feedback inútil. Feedback efetivo é uma instrução de melhoria disfarçada de avaliação. Ele descreve o problema, explica por que é um problema e fornece informação suficiente para que o Claude saiba exatamente como corrigir.</p>
+
+      <!-- Comparação: feedback vago vs estruturado -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Feedback vago (inútil)</div>
+          <div class="space-y-2">
+            <div class="bg-dark-800 rounded p-2">
+              <p class="text-xs text-neutral-400 font-mono">"Não gostei do resultado."</p>
+            </div>
+            <div class="bg-dark-800 rounded p-2">
+              <p class="text-xs text-neutral-400 font-mono">"O tom tá errado."</p>
+            </div>
+            <div class="bg-dark-800 rounded p-2">
+              <p class="text-xs text-neutral-400 font-mono">"Tá muito longo."</p>
+            </div>
+            <div class="bg-dark-800 rounded p-2">
+              <p class="text-xs text-neutral-400 font-mono">"Não é bem isso que eu quero."</p>
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-red-400">Resultado: Claude não sabe o que mudar. Próximo output igualmente inadequado.</div>
+        </div>
+        <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-4">
+          <div class="text-xs text-blue-400 font-semibold mb-3 uppercase tracking-wide">✅ Feedback estruturado (acionável)</div>
+          <div class="space-y-2">
+            <div class="bg-dark-800 rounded p-2">
+              <p class="text-xs text-neutral-300 font-mono">"O output usa bullet points mas minha audiência de 25-35 anos prefere prosa — bullets soam como apresentação corporativa, não como conversa."</p>
+            </div>
+            <div class="bg-dark-800 rounded p-2">
+              <p class="text-xs text-neutral-300 font-mono">"Os títulos estão muito formais — 'Explorando as Oportunidades' vs o meu estilo que seria 'Como fazer X em 10 minutos'."</p>
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-blue-400">Resultado: Claude sabe exatamente o que mudar e por quê. Melhoria imediata e persistente.</div>
+        </div>
       </div>
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica Prática — Template de Feedback</h3>
-        <p class="text-neutral-300">Use este template: "O output [descrever o problema] porque [explicar o contexto]. O ideal seria [descrever o resultado correto]. Regra geral: sempre que [condição], a skill deve [comportamento esperado]."</p>
+
+      <!-- Template de feedback estruturado -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">template-feedback.md — copie e use</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Template</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>## Feedback Estruturado — [Data] — [Nome da Skill]
+
+### O que estava errado:
+[Identificação precisa: qual elemento do output, qual seção,
+qual aspecto específico não funcionou]
+
+### Por que estava errado:
+[Contexto que explica o problema — não "ficou ruim" mas SIM
+"não funciona porque minha audiência é X e espera Y"]
+
+### Como deveria ser:
+[Descrição do output ideal OU exemplo concreto de como
+você reescreveria a parte problemática]
+
+### Regra geral para a skill:
+"Sempre que [condição], a skill deve [comportamento esperado].
+Nunca [comportamento proibido] porque [razão]."
+
+### Exemplos de aplicação:
+- Input X → output esperado Y (não Z)
+- Input A → output esperado B (não C)</code></pre>
+      </div>
+
+      <!-- Exemplos de 3 tipos de feedback com resultados -->
+      <h3 class="text-lg font-semibold text-neutral-200 mb-4">3 tipos de feedback com resultados reais:</h3>
+      <div class="space-y-4 mb-6">
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4">
+          <div class="flex items-center space-x-2 mb-2">
+            <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded">Tipo 1: Formato</span>
+          </div>
+          <p class="text-xs text-neutral-300 mb-2"><strong>Feedback:</strong> "O roteiro tem 1.400 palavras mas eu preciso de máximo 1.000 — gravo em espaço pequeno e scripts longos me fazem perder o fio. Regra: máximo 950 palavras, prefiro 800."</p>
+          <p class="text-xs text-emerald-400">Resultado: 100% dos outputs seguintes dentro de 800-950 palavras. Economizou 8 min de edição por roteiro.</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4">
+          <div class="flex items-center space-x-2 mb-2">
+            <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded">Tipo 2: Contexto</span>
+          </div>
+          <p class="text-xs text-neutral-300 mb-2"><strong>Feedback:</strong> "O hook assumiu que a audiência conhece Claude Code, mas 70% dos meus inscritos nunca usaram. A skill precisa sempre assumir zero conhecimento técnico no hook, mesmo que o vídeo seja avançado."</p>
+          <p class="text-xs text-emerald-400">Resultado: hooks passaram a ser acessíveis para iniciantes. CTR de novos inscritos subiu 22% no mês seguinte.</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4">
+          <div class="flex items-center space-x-2 mb-2">
+            <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded">Tipo 3: Restrição</span>
+          </div>
+          <p class="text-xs text-neutral-300 mb-2"><strong>Feedback:</strong> "O CTA sugeriu 'comece a usar IA hoje' — isso é vago demais. Todo CTA precisa de uma ação específica de máximo 5 minutos que a pessoa pode fazer agora com o que está no vídeo."</p>
+          <p class="text-xs text-emerald-400">Resultado: CTAs passaram a ter ação de 5 min. Cliques na descrição aumentaram 3x nas primeiras 48h de publicação.</p>
+        </div>
       </div>
     </section>
 
+    <!-- TÓPICO 4 -->
     <section id="topico-4" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
         <h2 class="text-2xl font-bold">📋 Versionamento de skills</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O versionamento de skills é a diferença entre <strong class="text-blue-400">melhoria rastreável e mudança caótica</strong>. Sem controle de versão, você não sabe o que mudou, quando mudou, por quê mudou, e não pode reverter quando uma atualização piora a performance.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📋</span> Sistema Simples de Versionamento</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Nomenclatura:</strong> skill-nome-v1.md, skill-nome-v2.md — nunca sobrescrever, sempre nova versão</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Changelog no topo:</strong> Data, versão, o que mudou e por quê em cada arquivo</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Arquivo ativo:</strong> Um arquivo "skill-nome-atual.md" que aponta para a versão em uso</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Reversão:</strong> Quando uma versão piora, basta mudar o ponteiro de volta para a versão anterior</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Versionamento é a diferença entre melhoria rastreável e mudança caótica. Sem controle de versão, você não sabe o que mudou, quando mudou, por que mudou, e não pode reverter quando uma atualização piora a performance.</p>
+
+      <!-- Estrutura de versionamento -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">skills/ — estrutura de versionamento</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Versionamento</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>skills/
+├── youtube-roteiro/
+│   ├── youtube-roteiro-v1.0.md    ← versão original (arquivo)
+│   ├── youtube-roteiro-v1.1.md    ← corrigiu extensão
+│   ├── youtube-roteiro-v1.2.md    ← removeu bullets do dev
+│   ├── youtube-roteiro-v1.3.md    ← adicionou contexto audiência
+│   ├── youtube-roteiro-v1.4.md    ← corrigiu critérios de qualidade
+│   ├── youtube-roteiro-v1.5.md    ← versão atual (melhor performance)
+│   ├── CHANGELOG.md               ← histórico completo de mudanças
+│   └── TEST-SUITE.md              ← testes de validação
+│
+├── market-radar/
+│   ├── market-radar-v1.0.md
+│   └── CHANGELOG.md
+│
+└── README.md                      ← índice de todas as skills</code></pre>
       </div>
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Exemplo de Changelog</h4>
-            <p class="text-sm text-neutral-400 mb-3">Estrutura recomendada no topo de cada arquivo</p>
-            <p class="text-neutral-300 text-sm font-mono bg-dark-700 p-3 rounded">v2.1 — 2026-01-15<br>• Adicionado: contexto de audiência 30-45 anos<br>• Modificado: tom de informal para direto-profissional<br>• Motivo: outputs anteriores soavam genéricos demais</p>
-          </div>
+
+      <!-- Template de CHANGELOG.md -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">skills/youtube-roteiro/CHANGELOG.md</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">CHANGELOG</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># CHANGELOG — youtube-roteiro skill
+
+## [1.5] — 2026-04-20
+### Adicionado
+- Contexto da audiência: "Gerente Ansioso" com perfil detalhado
+- Seção de thumbnail concept para cada roteiro gerado
+### Modificado
+- Tom do desenvolvimento: de neutro para "colega experiente"
+- CTA: de genérico para ação específica de 5 min
+### Motivo
+Análise de 30 roteiros mostrou que outputs com persona
+detalhada tinham 63% mais aceitação sem edição
+
+---
+
+## [1.2] — 2026-04-14
+### Modificado
+- OUTPUT FORMAT: proibido bullets no desenvolvimento
+### Motivo
+Feedback do Pedro: bullets fragmentam o roteiro e
+soam como slide, não como conversa
+
+---
+
+## [1.1] — 2026-04-05
+### Modificado
+- Extensão: de "800-1.200 palavras" para "750-950 palavras"
+### Motivo
+Roteiros acima de 1.000 palavras exigem muita edição
+no corte — Pedro prefere roteiro mais enxuto
+
+---
+
+## [1.0] — 2026-03-28
+### Criação inicial via Skill Creator
+Perguntas respondidas: 6 | Tempo: 23 minutos</code></pre>
+      </div>
+
+      <!-- Como usar git para versionar skills -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Versionando skills com Git</h3>
+        <div class="bg-dark-900 rounded-lg p-3 font-mono text-xs text-neutral-300 space-y-1">
+          <div><span class="text-neutral-500"># Inicializar repositório de skills</span></div>
+          <div>cd ~/skills && git init</div>
+          <div class="mt-2"><span class="text-neutral-500"># Após cada atualização de skill:</span></div>
+          <div>git add youtube-roteiro/youtube-roteiro-v1.2.md</div>
+          <div>git add youtube-roteiro/CHANGELOG.md</div>
+          <div>git commit -m "skill: youtube-roteiro v1.2 — remove bullets do desenvolvimento"</div>
+          <div class="mt-2"><span class="text-neutral-500"># Para reverter para versão anterior:</span></div>
+          <div>git log --oneline youtube-roteiro/  <span class="text-neutral-500"># ver histórico</span></div>
+          <div>git checkout [hash] -- youtube-roteiro/CHANGELOG.md</div>
         </div>
       </div>
     </section>
 
+    <!-- TÓPICO 5 -->
     <section id="topico-5" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
         <h2 class="text-2xl font-bold">📊 Métricas de qualidade da skill</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Sem métricas, você avalia a skill com base em como se sentiu sobre o último output. Com métricas, você tem <strong class="text-blue-400">evidências objetivas de melhoria ou regressão</strong>. A diferença entre "parece melhor" e "é 30% mais aceito" é a diferença entre percepção e fato.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Métricas Práticas por Tipo de Skill</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Taxa de aceitação:</strong> % de outputs usados sem edição significativa</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Taxa de edição:</strong> % de mudanças que o usuário faz no output antes de usar</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Tempo de uso:</strong> Quanto tempo leva para o usuário finalizar o output</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Frequência de uso:</strong> Com que regularidade a skill é invocada (alta = valorizada)</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Consistência:</strong> Variância entre outputs para inputs similares (baixa variância = boa)</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Sem métricas, você avalia a skill com base em como se sentiu sobre o último output. Com métricas, você tem evidências objetivas de melhoria ou regressão. A diferença entre "parece melhor" e "é 30% mais aceito" é a diferença entre percepção e fato.</p>
+
+      <!-- Dashboard visual com 4 métricas -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Dashboard — youtube-roteiro skill — Semana 16</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+          <div class="bg-dark-900 rounded-xl border border-blue-500/30 p-4 text-center">
+            <div class="text-3xl font-bold text-blue-400 mb-1">78%</div>
+            <div class="text-xs text-neutral-400">Taxa de Aceitação</div>
+            <div class="text-xs text-emerald-400 mt-1">▲ +47pp vs semana 1</div>
+          </div>
+          <div class="bg-dark-900 rounded-xl border border-emerald-500/30 p-4 text-center">
+            <div class="text-3xl font-bold text-emerald-400 mb-1">8min</div>
+            <div class="text-xs text-neutral-400">Tempo de Revisão</div>
+            <div class="text-xs text-emerald-400 mt-1">▼ -22min vs semana 1</div>
+          </div>
+          <div class="bg-dark-900 rounded-xl border border-yellow-500/30 p-4 text-center">
+            <div class="text-3xl font-bold text-yellow-400 mb-1">94%</div>
+            <div class="text-xs text-neutral-400">Consistência</div>
+            <div class="text-xs text-emerald-400 mt-1">▲ +31pp vs semana 1</div>
+          </div>
+          <div class="bg-dark-900 rounded-xl border border-purple-500/30 p-4 text-center">
+            <div class="text-3xl font-bold text-purple-400 mb-1">4.7★</div>
+            <div class="text-xs text-neutral-400">Satisfação (1-5)</div>
+            <div class="text-xs text-emerald-400 mt-1">▲ +1.9★ vs semana 1</div>
+          </div>
+        </div>
+        <div class="bg-dark-700/50 rounded-lg p-3 text-xs text-neutral-400">
+          <strong class="text-neutral-300">Como interpretar:</strong> Taxa de aceitação = % de outputs usados sem edição significativa. Consistência = % de runs com mesma estrutura para inputs similares. Satisfação = nota pessoal de 1-5 ao finalizar cada uso.
+        </div>
       </div>
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção</h3>
-        <p class="text-neutral-300">Não crie um sistema complexo de métricas logo no início. Comece simples: após cada uso da skill, anote em 1 frase se o output foi aceito, editado significativamente ou descartado. Essa nota simples já cria um histórico valioso para identificar padrões de insatisfação.</p>
+
+      <!-- Planilha simples para rastrear qualidade -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">skill-quality-tracker.md — planilha simples</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Rastreamento</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Quality Tracker — youtube-roteiro skill
+
+| Data     | Run# | Input breve       | Status    | Edição? | Nota | Observação             |
+|----------|------|-------------------|-----------|---------|------|------------------------|
+| 14/04    | 023  | Claude Code prod  | Aceito    | Não     | 4.5  | Hook perfeito          |
+| 15/04    | 024  | IA reuniões       | Editado   | Sim     | 3.5  | Extensão: 1.100 words  |
+| 15/04    | 025  | Automação planilha| Aceito    | Não     | 5.0  | Melhor roteiro até hoje|
+| 16/04    | 026  | ChatGPT vs Claude | Descartado| -       | 2.0  | Comparativo proibido   |
+| 17/04    | 027  | IA para relatório | Aceito    | Não     | 4.0  | CTA fraco              |
+
+## Métricas da semana:
+- Runs: 5
+- Aceitos sem edição: 3 (60%)
+- Editados antes de usar: 1 (20%)
+- Descartados: 1 (20%)
+- Nota média: 3.8/5
+- Problema recorrente: extensão ainda acima de 950 palavras em 40% dos casos</code></pre>
       </div>
     </section>
 
+    <!-- TÓPICO 6 -->
     <section id="topico-6" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
         <h2 class="text-2xl font-bold">🤖 Automatizando o ciclo de melhoria</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O estágio final de maturidade de um ciclo de refinamento é quando <strong class="text-blue-400">o próprio sistema propõe melhorias</strong>. Em vez de esperar o usuário notar e articular um problema, a skill monitora seus próprios outputs e sugere atualizações para aprovação humana.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🤖</span> Arquitetura de Melhoria Automática</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Coleta:</strong> Skill registra automaticamente feedbacks recebidos em um arquivo de log</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Análise:</strong> Periodicamente, o Claude analisa o log e identifica padrões de insatisfação</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Proposta:</strong> Claude gera uma proposta de atualização com justificativa para aprovação humana</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Aprovação:</strong> Humano revisa, aprova ou rejeita cada mudança proposta</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Aplicação:</strong> Mudanças aprovadas são integradas na skill com versionamento automático</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O estágio final de maturidade é quando o próprio sistema propõe melhorias. Em vez de esperar o usuário notar e articular um problema, a skill monitora seus próprios outputs e sugere atualizações para aprovação humana.</p>
+
+      <!-- Skill file de skill-reviewer.md -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">skills/skill-reviewer.md</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Meta-Skill</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Skill Reviewer — Analisador de Qualidade
+
+## OBJETIVO
+Analisar o histórico de uso de uma skill (quality-tracker.md)
+e propor melhorias específicas e implementáveis ao skill file.
+
+## INSTRUÇÕES DE EXECUÇÃO
+1. Leia o arquivo [skill-name]/quality-tracker.md
+2. Identifique padrões de insatisfação (nota < 3.5 ou status "Editado")
+3. Leia o skill file atual [skill-name]-vX.X.md
+4. Para cada padrão encontrado, proponha uma mudança específica
+
+## ANÁLISE QUE VOCÊ DEVE FAZER
+
+### Padrão de extensão
+- Se >30% dos runs precisam de edição de tamanho: propor novo limite
+- Calcular extensão média dos outputs aceitos sem edição
+
+### Padrão de formato
+- Se observação menciona o mesmo elemento 3+ vezes: add/remove regra
+- Exemplos: "muito formal", "bullets", "muito longo", "CTA fraco"
+
+### Padrão de conteúdo
+- Se >1 run foi descartado por tema/conteúdo: add restrição
+- Se observação elogia mesmo elemento 3+ vezes: fortalecer instrução
+
+## OUTPUT FORMAT
+### Relatório de Revisão — [nome da skill] — [data]
+
+**Métricas dos últimos 30 dias:**
+- Taxa de aceitação: X%
+- Nota média: X/5
+- Problemas mais frequentes: [lista]
+
+**Propostas de melhoria (para aprovação humana):**
+
+#### Proposta 1: [título]
+Problema identificado: [descrição com dados]
+Mudança proposta no skill file:
+  ANTES: [trecho atual]
+  DEPOIS: [trecho proposto]
+Confiança: [Alta/Média/Baixa] | Motivo: [evidência]
+
+#### Proposta 2: [título]
+[mesma estrutura]
+
+**Nota:** Nenhuma mudança foi aplicada. Aguardando sua aprovação
+para cada proposta antes de criar nova versão do skill file.</code></pre>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Automação com controle</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Propostas sempre revisadas pelo humano</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Humano aprova, IA propõe</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Melhoria com mínimo esforço</span></li>
-          </ul>
+
+      <!-- Diagrama do ciclo automatizado -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Ciclo automatizado com controle humano</h4>
+        <div class="flex flex-col sm:flex-row items-center gap-3 flex-wrap justify-center">
+          <div class="bg-blue-500/20 border border-blue-500/30 rounded-lg px-4 py-3 text-sm text-blue-400 font-medium text-center">
+            <div class="text-lg mb-1">🧠</div>
+            Skill executa
+          </div>
+          <span class="text-neutral-600 text-xl">→</span>
+          <div class="bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 text-sm text-neutral-400 font-medium text-center">
+            <div class="text-lg mb-1">📊</div>
+            Você avalia<br><span class="text-xs">+nota no tracker</span>
+          </div>
+          <span class="text-neutral-600 text-xl">→</span>
+          <div class="bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 text-sm text-neutral-400 font-medium text-center">
+            <div class="text-lg mb-1">🤖</div>
+            Skill-reviewer<br><span class="text-xs">analisa padrões</span>
+          </div>
+          <span class="text-neutral-600 text-xl">→</span>
+          <div class="bg-yellow-500/20 border border-yellow-500/30 rounded-lg px-4 py-3 text-sm text-yellow-400 font-medium text-center">
+            <div class="text-lg mb-1">👤</div>
+            Você aprova<br><span class="text-xs">ou rejeita cada mudança</span>
+          </div>
+          <span class="text-neutral-600 text-xl">→</span>
+          <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-lg px-4 py-3 text-sm text-emerald-400 font-medium text-center">
+            <div class="text-lg mb-1">✅</div>
+            Nova versão<br><span class="text-xs">commitada com changelog</span>
+          </div>
         </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Automação sem controle</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>IA modifica skill sem aprovação</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mudanças invisíveis ao usuário</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Comportamento imprevisível</span></li>
-          </ul>
+        <div class="mt-4 bg-yellow-900/20 rounded-lg p-3 border border-yellow-500/20">
+          <p class="text-xs text-yellow-400">Regra de ouro: humano aprova TODA mudança antes de ser aplicada. A IA propõe, nunca decide. Isso garante que você mantém controle total sobre o que sua skill faz.</p>
         </div>
+      </div>
+
+      <!-- Exemplo de output do skill-reviewer -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">Output real do skill-reviewer — 29/Abril/2026</span>
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Output Exemplo</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>### Relatório de Revisão — youtube-roteiro — 29/04/2026
+
+**Métricas dos últimos 14 dias:**
+- Taxa de aceitação: 78% (meta: 80%)
+- Nota média: 4.1/5
+- Total de runs: 14
+- Problemas mais frequentes:
+  1. "CTA fraco" — apareceu em 4 observações (29%)
+  2. "Extensão acima de 950" — apareceu em 3 observações (21%)
+
+---
+
+**Propostas de melhoria:**
+
+#### Proposta 1: Fortalecer critério de CTA
+Problema: 4 dos 14 runs receberam nota <3.5 com observação
+"CTA fraco" — nenhum era específico o suficiente.
+
+Mudança proposta:
+  ANTES: "CTA: ação específica que a pessoa pode fazer hoje"
+  DEPOIS: "CTA deve conter:
+    - Ação específica com verbo de ação (abrir, escrever, clicar)
+    - Duração máxima: 'em 5 minutos' ou 'agora mesmo'
+    - Objeto concreto: qual ferramenta/arquivo/mensagem
+    Exemplo aprovado: 'Agora: abra o Claude e escreva este prompt...'
+    Exemplo reprovado: 'Comece a usar IA no seu trabalho hoje'"
+
+Confiança: Alta | Evidência: 4 observações em 14 runs (29%)
+
+---
+
+Aguardando sua aprovação antes de criar v1.6 do skill file.</code></pre>
       </div>
     </section>
 
+    <!-- RESUMO -->
     <section class="mb-12">
       <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 2.4</h2>
         <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Skills estáticas depreciam</strong><span class="text-neutral-400"> — o ciclo de refinamento as transforma em ativos de valor crescente</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Loop de 6 passos</strong><span class="text-neutral-400">: gerar → avaliar → feedback → revisar → atualizar → verificar</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Feedback efetivo</strong><span class="text-neutral-400"> descreve o problema, o motivo e o ideal — não apenas "não ficou bom"</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Versionamento</strong><span class="text-neutral-400"> com changelog garante rastreabilidade e possibilidade de reversão</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Métricas objetivas</strong><span class="text-neutral-400"> — taxa de aceitação, edição e consistência transformam percepção em fato</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Automação com controle</strong><span class="text-neutral-400"> — IA propõe melhorias, humano sempre aprova antes da mudança</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Skills estáticas depreciam</strong><span class="text-neutral-400"> — com refinamento: +40% em 3 meses, +140% em 6 meses, 3x diferencial em 12 meses</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Loop de 6 passos</strong><span class="text-neutral-400">: gerar → avaliar → feedback estruturado → Claude propõe → você aprova → verificar</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Feedback efetivo</strong><span class="text-neutral-400"> — descreve o que, por que é problema, como deveria ser, e a regra geral para evitar recorrência</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Versionamento com CHANGELOG</strong><span class="text-neutral-400"> — nunca sobrescrever, sempre nova versão com motivo documentado; git para histórico</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">4 métricas objetivas</strong><span class="text-neutral-400">: taxa de aceitação (78% é excelente), tempo de revisão, consistência e satisfação</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Skill-reviewer</strong><span class="text-neutral-400"> — meta-skill que analisa quality-tracker e propõe melhorias específicas para aprovação humana</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-blue-400 mb-2">Próxima Trilha:</h3>

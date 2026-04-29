@@ -60,184 +60,611 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
+    <!-- TÓPICO 1 -->
     <section id="topico-1" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
         <h2 class="text-2xl font-bold">🧠 O problema da memória zero</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">Por padrão, cada sessão do Claude Code começa completamente vazia. Não há lembrança do que foi discutido ontem, das decisões tomadas na semana passada ou dos aprendizados acumulados no último mês. <strong class="text-blue-400">Cada sessão é um começo do zero</strong> — e isso tem um custo enorme.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🧠</span> O Custo Real da Memória Zero</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Tempo de recontextualização:</strong> 5-15 minutos por sessão explicando quem você é, o que faz, o que já decidiu</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Inconsistência de outputs:</strong> A mesma pergunta em sessões diferentes pode gerar respostas contraditórias</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Insights perdidos:</strong> Epifanias e descobertas de sessões anteriores são perdidas permanentemente</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Maturidade não acumulada:</strong> O sistema nunca fica mais esperto sobre você — recomeça do zero indefinidamente</span></li>
-        </ul>
-      </div>
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> O Que o Memory OS Resolve</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li><strong>Continuidade:</strong> Cada sessão continua de onde a anterior parou</li>
-          <li><strong>Consistência:</strong> Respostas alinhadas com o contexto e histórico do negócio</li>
-          <li><strong>Acumulação:</strong> O sistema fica mais valioso com cada interação</li>
-          <li><strong>Personalização:</strong> O Claude "conhece" você de verdade, não apenas no que você conta na sessão</li>
-        </ul>
-      </div>
-    </section>
+      <p class="text-neutral-300 mb-6 leading-relaxed">Por padrão, cada sessão do Claude Code começa completamente vazia. Não há lembrança do que foi discutido ontem, das decisões tomadas na semana passada ou dos aprendizados acumulados no último mês. Cada sessão é um começo do zero — e isso tem um custo mensurável.</p>
 
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">💬 Bucket 1 — Memória de conversas</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O primeiro bucket armazena <strong class="text-blue-400">conversas estratégicas selecionadas</strong>. Não todas as conversas — apenas aquelas que contêm decisões importantes, raciocínios valiosos, descobertas únicas ou contextos que você precisará referenciar no futuro.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">💬</span> O que arquivar no Bucket 1</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Decisões estratégicas:</strong> "Decidimos focar em X em vez de Y por estas razões..."</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Análises aprofundadas:</strong> Sessões onde o Claude ajudou a pensar profundamente sobre um problema</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Feedback valioso:</strong> Quando o Claude identificou algo importante sobre seu negócio ou audiência</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Experimentos e resultados:</strong> O que foi testado, o que funcionou, o que falhou e hipóteses</span></li>
-        </ul>
-      </div>
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica Prática</h3>
-        <p class="text-neutral-300">Ao final de toda sessão estratégica, peça ao Claude: "Faça um resumo das 3 principais decisões e insights desta conversa em formato markdown para eu salvar como referência futura." Esse hábito de 2 minutos cria o Bucket 1 automaticamente.</p>
-      </div>
-    </section>
-
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">📚 Bucket 2 — Conhecimento permanente</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O segundo bucket é a <strong class="text-blue-400">biblioteca de referências estáveis</strong> do seu negócio — o conhecimento que permanece relevante independente das mudanças do momento. É o DNA do seu sistema de memória.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📚</span> O que incluir no Bucket 2</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Materiais fundadores:</strong> Livros, artigos, frameworks que moldaram sua visão e forma de trabalhar</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Filosofia do negócio:</strong> Manifesto, princípios, valores, o "por quê" de tudo</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Perfis profundos:</strong> Análise detalhada da audiência, personas, pesquisas de comportamento</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Referências de qualidade:</strong> Exemplos do que você considera excelente em conteúdo, produto, comunicação</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Vocabulário e estilo:</strong> Guia de voz, palavras que usa e evita, exemplos do seu tom</span></li>
-        </ul>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Vai para o Bucket 2</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Frameworks que você usa sempre</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Princípios que não mudam com o tempo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Perfil de audiência consolidado</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Não vai para o Bucket 2</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Notícias e tendências do momento</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Decisões táticas temporárias</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Dados de performance recentes</span></li>
-          </ul>
+      <!-- Simulação de conversa com memória zero -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h3 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Sessão sem Memory OS — o ciclo vicioso</h3>
+        <div class="space-y-3">
+          <div class="bg-dark-700 rounded-lg p-4 border-l-4 border-blue-500">
+            <div class="text-xs text-blue-400 font-semibold mb-1">Sessão de Segunda-feira (12 min de setup)</div>
+            <p class="text-sm text-neutral-300">"Oi Claude, sou Camila Reis, fundadora do Canal 'Marketing Descomplicado' com 62k inscritos. Foco em pequenas empresas, audiência 35-50 anos. Estou tentando crescer para 100k até dezembro. Meu produto principal é o curso 'Marketing do Zero' por R$497. Ultimamente testei conteúdo mais técnico e não funcionou..."</p>
+            <p class="text-xs text-neutral-500 mt-2">→ 12 minutos de recontextualização antes de começar o trabalho real</p>
+          </div>
+          <div class="bg-dark-700 rounded-lg p-4 border-l-4 border-red-500">
+            <div class="text-xs text-red-400 font-semibold mb-1">Sessão de Terça-feira (11 min de setup)</div>
+            <p class="text-sm text-neutral-300">"Oi Claude, preciso te explicar quem eu sou de novo. Tenho um canal de YouTube chamado 'Marketing Descomplicado', sou a Camila Reis, 62k inscritos, vendo um curso de marketing para pequenas empresas..."</p>
+            <p class="text-xs text-neutral-500 mt-2">→ Mesma explicação, novamente. Claude não lembra de nada.</p>
+          </div>
+          <div class="bg-dark-700 rounded-lg p-4 border-l-4 border-red-500">
+            <div class="text-xs text-red-400 font-semibold mb-1">Sessão de Quarta-feira (10 min de setup)</div>
+            <p class="text-sm text-neutral-300">"Preciso mais uma vez te dar contexto. Tenho um canal de YouTube, audiência de pequenas empresas..."</p>
+          </div>
+          <div class="bg-red-900/20 rounded-lg p-3 border border-red-500/30 mt-2">
+            <div class="text-sm font-semibold text-red-400 mb-1">Cálculo do custo real</div>
+            <div class="text-xs text-neutral-300">5 min de recontextualização × 10 sessões/dia × 22 dias úteis = <strong class="text-red-400">18,3 horas/mês desperdiçadas</strong><br>Em um ano: 220 horas perdidas apenas explicando quem você é para o Claude.</div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">🎯 Bucket 3 — Perfil estratégico atual</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">O terceiro bucket é um <strong class="text-blue-400">documento vivo que captura o estado atual do negócio</strong>. Enquanto o Bucket 2 é estável, o Bucket 3 é atualizado regularmente para refletir o foco do momento, as prioridades da semana e as decisões recentes.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Estrutura do Bucket 3</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Foco atual (30 dias):</strong> O principal objetivo do próximo mês e por quê</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Decisões recentes:</strong> O que foi decidido nas últimas semanas e o contexto dessas decisões</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Prioridades da semana:</strong> Os 3 itens mais importantes desta semana</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Experimentos ativos:</strong> O que está sendo testado agora e o que você espera descobrir</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Contexto de mercado:</strong> O que está acontecendo no setor que afeta suas decisões agora</span></li>
-        </ul>
-      </div>
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center"><span class="text-blue-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Frequência de atualização do Bucket 3</h4>
-            <p class="text-sm text-neutral-400 mb-3">Rituais recomendados</p>
-            <p class="text-neutral-300 text-sm">Semana: atualizar prioridades e decisões recentes. Mês: revisar foco e contexto de mercado. Trimestre: rever objetivos e alinhamento estratégico geral.</p>
+      <!-- Diagrama: sessões sem vs com Memory OS -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Sessões sem Memory OS vs com Memory OS</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs text-red-400 font-semibold mb-3 uppercase">Sem Memory OS — ilhas isoladas</div>
+            <div class="flex flex-col gap-2">
+              <div class="bg-red-500/10 border border-red-500/20 rounded px-3 py-2 text-xs text-neutral-400 text-center">Sessão 1 — contexto do zero</div>
+              <div class="bg-red-500/10 border border-red-500/20 rounded px-3 py-2 text-xs text-neutral-400 text-center">Sessão 2 — contexto do zero</div>
+              <div class="bg-red-500/10 border border-red-500/20 rounded px-3 py-2 text-xs text-neutral-400 text-center">Sessão 3 — contexto do zero</div>
+              <div class="text-center text-xs text-neutral-500">Nenhuma memória entre sessões</div>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-blue-400 font-semibold mb-3 uppercase">Com Memory OS — rio contínuo</div>
+            <div class="flex flex-col gap-1 items-center">
+              <div class="bg-blue-500/10 border border-blue-500/20 rounded px-3 py-2 text-xs text-neutral-300 text-center w-full">Sessão 1 → decisão A, insight B</div>
+              <div class="text-blue-400 text-lg">↓</div>
+              <div class="bg-blue-500/10 border border-blue-500/20 rounded px-3 py-2 text-xs text-neutral-300 text-center w-full">Sessão 2 → lê histórico, continua</div>
+              <div class="text-blue-400 text-lg">↓</div>
+              <div class="bg-blue-500/10 border border-blue-500/20 rounded px-3 py-2 text-xs text-neutral-300 text-center w-full">Sessão 3 → acumula contexto</div>
+              <div class="text-center text-xs text-blue-400">Contexto cresce a cada sessão</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- TÓPICO 2 -->
+    <section id="topico-2" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
+        <h2 class="text-2xl font-bold">💬 Bucket 1 — Memória de conversas</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O primeiro bucket armazena conversas estratégicas selecionadas. Não todas as conversas — apenas aquelas que contêm decisões importantes, raciocínios valiosos, descobertas únicas ou contextos que você precisará referenciar no futuro.</p>
+
+      <!-- Exemplo de arquivo de conversa arquivada -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">memory/conversations/2026-03-15-estrategia-q2.md</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Bucket 1</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>---
+date: 2026-03-15
+session_type: strategic-planning
+duration: 47min
+key_decisions: 3
+tags: [q2-planning, content-strategy, monetization]
+---
+
+# Sessão: Planejamento Q2 2026
+
+## CONTEXTO DA SESSÃO
+Revisão da estratégia de crescimento após fechar Q1 com
+68k inscritos (meta era 75k). Discussão sobre causas do
+shortfall e pivô para Q2.
+
+## DECISÕES TOMADAS
+
+### Decisão 1: Pivotar para conteúdo de caso de uso
+**Decisão:** Parar conteúdo de "tendências de IA" e focar
+em "como usar X ferramenta para Y tarefa específica".
+**Raciocínio:** Análise mostrou que os 3 vídeos com mais
+views de Q1 eram todos casos de uso concretos.
+**Implementação:** A partir de Abril, 80% dos vídeos devem
+ter título no formato "Como usar [ferramenta] para [tarefa]".
+
+### Decisão 2: Lançar produto de R$97 antes do curso premium
+**Decisão:** Criar mini-curso de R$97 sobre "ChatGPT para
+pequenas empresas" antes de atualizar o curso R$497.
+**Raciocínio:** Reduzir barreira de entrada, validar audiência,
+gerar caixa para produção do curso maior.
+**Prazo:** Lançamento em 2 de Maio de 2026.
+
+### Decisão 3: Testar publicação às terças e quintas
+**Decisão:** Mudar de publicação única semanal (domingo)
+para duas publicações (terça + quinta).
+**Hipótese:** Algoritmo favorece canais com mais frequência.
+**Métrica de sucesso:** CTR médio mantém >4% após 30 dias.
+
+## INSIGHTS IDENTIFICADOS
+- Audiência não é composta de "curiosos sobre IA" mas de
+  "profissionais que já tentaram usar IA e travaram"
+- Comentários revelam que a dor principal é: "sei que devia
+  usar mas não sei por onde começar com minha realidade"
+- Thumbnail com rosto do criador performa 34% melhor que
+  thumbnail apenas com texto/gráfico nos últimos 12 vídeos</code></pre>
+      </div>
+
+      <!-- Como e quando fechar uma conversa para arquivo -->
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3">💡 Como Fechar uma Conversa para Arquivo</h3>
+        <p class="text-neutral-300 text-sm mb-3">Ao final de toda sessão estratégica, use este prompt:</p>
+        <div class="bg-dark-800 rounded-lg p-3">
+          <p class="text-sm text-neutral-300 font-mono">"Crie um arquivo de arquivo desta conversa no formato do meu Memory OS. Inclua: metadata (data, tipo, duração estimada, tags), decisões tomadas com raciocínio e implementação, insights relevantes identificados, e quais arquivos do Bucket 2 ou 3 precisam ser atualizados com base nesta conversa."</p>
+        </div>
+        <p class="text-neutral-400 text-xs mt-3">Esse hábito de 2-3 minutos cria o Bucket 1 automaticamente. Em 6 meses, você terá um arquivo valioso de todas as decisões e insights do negócio.</p>
+      </div>
+
+      <!-- Snippet de skill que referencia conversas anteriores -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">planejamento-semanal.md — referenciando Bucket 1</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Skill com Memória</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Planejamento Semanal de Conteúdo
+
+## CONTEXTO DE MEMÓRIA (carregar antes de executar)
+Leia os arquivos:
+- memory/bucket3/strategic-profile.md (estado atual)
+- memory/conversations/ (últimas 3 sessões arquivadas)
+- memory/bucket2/audience-profile.md (perfil da audiência)
+
+## INSTRUÇÕES
+Com base no contexto carregado:
+1. Verifique decisões recentes que afetam o conteúdo desta semana
+   (ex: mudança de tom, novo formato testado, restrições novas)
+2. Proponha 3 ideias de vídeo alinhadas com:
+   - Foco estratégico atual do Bucket 3
+   - Padrões de sucesso documentados no Bucket 1
+   - Perfil de audiência do Bucket 2
+3. Para cada ideia, justifique com referência ao histórico
+
+## EXEMPLO DE REFERÊNCIA CORRETA
+"Sugiro o tema X porque na sessão de 15/03 identificamos
+que a audiência tem dificuldade específica com Y, e os vídeos
+sobre Z performaram 40% acima da média."</code></pre>
+      </div>
+    </section>
+
+    <!-- TÓPICO 3 -->
+    <section id="topico-3" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
+        <h2 class="text-2xl font-bold">📚 Bucket 2 — Conhecimento permanente</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O segundo bucket é a biblioteca de referências estáveis do seu negócio — o conhecimento que permanece relevante independente das mudanças do momento. É o DNA do seu sistema de memória.</p>
+
+      <!-- Estrutura de pastas da knowledge base -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">Estrutura de pastas — Bucket 2</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Knowledge Base</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>memory/bucket2/
+├── philosophy/
+│   ├── principles.md          # Princípios fundamentais do negócio
+│   ├── manifesto.md           # Por que você faz o que faz
+│   └── decision-frameworks.md # Frameworks usados para decidir
+│
+├── audience/
+│   ├── primary-persona.md     # Persona principal detalhada
+│   ├── secondary-personas.md  # Perfis secundários
+│   ├── pain-map.md            # Mapa de dores e objeções
+│   └── voice-of-customer.md  # Frases reais da audiência
+│
+├── brand/
+│   ├── voice-guide.md         # Tom, vocabulário, exemplos
+│   ├── style-examples/        # Exemplos de conteúdo excelente
+│   └── what-to-avoid.md       # Anti-patterns de comunicação
+│
+├── knowledge/
+│   ├── frameworks.md          # Frameworks que você ensina/usa
+│   ├── key-references.md      # Livros, artigos, pesquisas base
+│   └── proprietary-research.md # Dados e pesquisas próprias
+│
+└── competition/
+    ├── landscape.md           # Mapa competitivo estável
+    └── differentiation.md     # Seus diferenciais vs mercado</code></pre>
+      </div>
+
+      <!-- Exemplo de arquivo principles.md -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">memory/bucket2/philosophy/principles.md</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Exemplo Real</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Princípios Fundamentais — Canal Marketing Descomplicado
+
+## PRINCÍPIO 1: Resultado antes de teoria
+Todo conteúdo começa com o resultado que a pessoa vai obter,
+não com a explicação de como funciona. Nossa audiência quer
+"fazer acontecer", não "entender o mecanismo".
+
+IMPLICAÇÃO para skills: antes de qualquer explicação teórica,
+descrever o resultado concreto. Ex: "Você vai economizar 3h
+por semana fazendo X, e aqui está como."
+
+## PRINCÍPIO 2: Complexidade é o inimigo
+Nossa audiência não é não-inteligente — é ocupada. Se algo
+pode ser dito em 1 frase, nunca usar 3. Se pode ser mostrado
+em um exemplo, nunca ficar só na teoria.
+
+IMPLICAÇÃO: limite máximo de 5 passos em qualquer tutorial.
+Se tem mais de 5, dividir em múltiplos vídeos.
+
+## PRINCÍPIO 3: A audiência tem razão sobre sua dor
+Nunca dizer "você está fazendo errado" ou "você não entendeu".
+A dor que a pessoa relata é real — nosso trabalho é resolvê-la,
+não corrigi-la.
+
+IMPLICAÇÃO: comentários negativos são insights, não ataques.
+Sempre tratar objeções com empatia antes de apresentar solução.
+
+## PRINCÍPIO 4: Consistência beats perfeição
+Um conteúdo bom publicado todo semana bate um conteúdo
+perfeito publicado de vez em quando. Nosso padrão mínimo
+é "resolve o problema prometido no título" — não "obra-prima".
+
+## FRAMEWORKS QUE USO REGULARMENTE
+- Hook Framework: Problema → Agitação → Solução (PAS)
+- Estrutura de vídeo: Hook 30s → Promessa 60s → Conteúdo → CTA
+- Framework de headlines: Número + Benefício + Audiência + Prazo
+- Teste de clareza: "Minha avó de 70 anos entenderia isso?"</code></pre>
+      </div>
+    </section>
+
+    <!-- TÓPICO 4 -->
+    <section id="topico-4" class="mb-16">
+      <div class="flex items-center space-x-4 mb-6">
+        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
+        <h2 class="text-2xl font-bold">🎯 Bucket 3 — Perfil estratégico atual</h2>
+      </div>
+      <p class="text-neutral-300 mb-6 leading-relaxed">O terceiro bucket é um documento vivo que captura o estado atual do negócio. Enquanto o Bucket 2 é estável, o Bucket 3 é atualizado regularmente para refletir o foco do momento, as prioridades da semana e as decisões recentes.</p>
+
+      <!-- Arquivo strategic-profile.md COMPLETO e real -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">memory/bucket3/strategic-profile.md</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Bucket 3 — Documento Vivo</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Perfil Estratégico Atual — Camila Reis
+Última atualização: 2026-04-29 | Próxima revisão: 2026-05-06
+
+---
+
+## ESTADO ATUAL DO NEGÓCIO
+Canal: Marketing Descomplicado
+Inscritos hoje: 68.240 | Meta Q2: 85.000
+Receita mensal recorrente: R$14.300
+Produto principal: Mini-curso "ChatGPT para Pequenas Empresas" — R$97
+Em desenvolvimento: Curso "Marketing do Zero 2.0" — R$497 (lançamento Jun/26)
+
+---
+
+## FOCO DOS PRÓXIMOS 30 DIAS (Maio 2026)
+Objetivo único: atingir 75k inscritos para validar momentum antes
+do lançamento do curso de R$497 em junho.
+
+Por que esse foco: sem 75k, o lançamento terá audiência menor que
+o curso anterior (que vendeu 230 cópias com 52k inscritos).
+Meta de conversão esperada: 0,3% da audiência = 225 vendas.
+
+---
+
+## PROJETOS EM ANDAMENTO
+1. Mini-curso R$97 — lançamento 02/Mai
+   Status: gravação 80% completa, landing page em review
+   Bloqueio: designer entregando thumbnails com 3 dias de atraso
+
+2. Série "IA na sua Empresa" — 6 vídeos planejados
+   Status: roteiros 1-3 aprovados, 4-6 em draft
+   Publicação: terças-feiras de Maio
+
+3. Parceria com Contabilizei — conteúdo patrocinado
+   Status: proposta enviada, aguardando resposta
+   Valor estimado: R$3.500 por vídeo
+
+---
+
+## MÉTRICAS ALVO (esta semana)
+- CTR dos novos vídeos: >4.2% (média atual dos últimos 30 dias)
+- Views por vídeo nas primeiras 48h: >8.000
+- Taxa de conversão landing page mini-curso: >2.5%
+- Inscrições/semana: >500 (meta para chegar a 75k em 6 semanas)
+
+---
+
+## DECISÕES RECENTES (últimas 2 semanas)
+- 20/Abr: Decidido publicar terça + quinta em vez de só domingo
+  Motivo: teste de 2 semanas mostrou +22% de views semanais
+- 18/Abr: Parado o formato "review de ferramentas"
+  Motivo: CTR médio 2.1% vs 4.8% dos tutoriais de caso de uso
+- 15/Abr: Contratado editor freelancer para corte final
+  Motivo: liberou 8h/semana para foco em roteiros e estratégia
+
+---
+
+## RESTRIÇÕES ATUAIS
+- Orçamento de produção: máx R$2.000/mês (até lançamento do curso)
+- Capacidade de produção: máx 2 vídeos/semana com qualidade mantida
+- NÃO negociar patrocínios de ferramentas de email marketing
+  (conflito com produto em desenvolvimento)
+- NÃO publicar comparativos de ferramentas até lançar o mini-curso
+  (audiência precisa ser mantida agnóstica de ferramenta por ora)
+
+---
+
+## HIPÓTESES ATIVAS (testando agora)
+1. Thumbnails com expressão de surpresa performam melhor que
+   thumbnails sérios — testando nos próximos 4 vídeos
+2. Título com "Pequenas Empresas" na headline aumenta CTR
+   vs título genérico — comparando versões A/B</code></pre>
+      </div>
+
+      <!-- Como atualizar e com que frequência -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4">
+          <div class="text-blue-400 font-semibold text-sm mb-2">📅 Semanalmente</div>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li>• Atualizar métricas alvo</li>
+            <li>• Registrar decisões recentes</li>
+            <li>• Atualizar status dos projetos</li>
+            <li>• Revisar hipóteses ativas</li>
+          </ul>
+          <div class="mt-2 text-xs text-neutral-500">Tempo: 15 minutos</div>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4">
+          <div class="text-blue-400 font-semibold text-sm mb-2">📆 Mensalmente</div>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li>• Revisar e atualizar foco dos 30 dias</li>
+            <li>• Atualizar métricas do negócio</li>
+            <li>• Revisar restrições atuais</li>
+            <li>• Registrar novos projetos</li>
+          </ul>
+          <div class="mt-2 text-xs text-neutral-500">Tempo: 30 minutos</div>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4">
+          <div class="text-blue-400 font-semibold text-sm mb-2">🗓️ Trimestralmente</div>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li>• Revisar objetivos de longo prazo</li>
+            <li>• Atualizar posicionamento</li>
+            <li>• Revisar Bucket 2 (filosofia)</li>
+            <li>• Arquivar sessões do Bucket 1</li>
+          </ul>
+          <div class="mt-2 text-xs text-neutral-500">Tempo: 2 horas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÓPICO 5 -->
     <section id="topico-5" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
         <h2 class="text-2xl font-bold">🗄️ Obsidian vs Pinecone</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A escolha da infraestrutura do Memory OS define o que é possível fazer com ele. <strong class="text-blue-400">Obsidian prioriza controle e simplicidade</strong>. <strong class="text-blue-400">Pinecone prioriza escala e busca inteligente</strong>. A maioria começa com Obsidian e migra para Pinecone quando o volume cresce.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🗄️</span> Comparativo Obsidian vs Pinecone</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Obsidian:</strong> Local, markdown, gratuito, controle total, busca básica por texto, ideal para até ~500 notas</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Pinecone:</strong> Cloud, vetorial, pago, busca semântica, escala para milhões de registros</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Alternativa local:</strong> Chroma DB — banco vetorial open source que roda localmente, meio-termo entre os dois</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Critério de escolha:</strong> Volume de dados + necessidade de busca semântica + preferência de controle</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">A escolha da infraestrutura do Memory OS define o que é possível fazer com ele. Obsidian prioriza controle e simplicidade. Pinecone prioriza escala e busca inteligente. A maioria começa com Obsidian e migra para Pinecone quando o volume cresce.</p>
+
+      <!-- Tabela comparativa visual -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6 overflow-x-auto">
+        <h3 class="text-sm text-neutral-400 uppercase tracking-wide mb-4">Comparativo: Obsidian vs Pinecone vs Chroma</h3>
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-dark-600">
+              <th class="text-left text-neutral-400 font-semibold py-2 pr-4">Critério</th>
+              <th class="text-center text-blue-400 font-semibold py-2 px-3">Obsidian</th>
+              <th class="text-center text-purple-400 font-semibold py-2 px-3">Pinecone</th>
+              <th class="text-center text-emerald-400 font-semibold py-2 px-3">Chroma DB</th>
+            </tr>
+          </thead>
+          <tbody class="space-y-1">
+            <tr class="border-b border-dark-600/50">
+              <td class="py-2 pr-4 text-neutral-300">Custo</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Grátis</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">$70+/mês</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Grátis</td>
+            </tr>
+            <tr class="border-b border-dark-600/50">
+              <td class="py-2 pr-4 text-neutral-300">Setup</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">5 minutos</td>
+              <td class="py-2 px-3 text-center text-red-400 text-xs">2-4 horas</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">30 minutos</td>
+            </tr>
+            <tr class="border-b border-dark-600/50">
+              <td class="py-2 pr-4 text-neutral-300">Tipo de busca</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">Texto/tag</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Semântica</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Semântica</td>
+            </tr>
+            <tr class="border-b border-dark-600/50">
+              <td class="py-2 pr-4 text-neutral-300">Escala</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">Até ~500 notas</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Milhões</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">Dezenas de mil</td>
+            </tr>
+            <tr class="border-b border-dark-600/50">
+              <td class="py-2 pr-4 text-neutral-300">Privacidade</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">100% local</td>
+              <td class="py-2 px-3 text-center text-red-400 text-xs">Cloud (EUA)</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">100% local</td>
+            </tr>
+            <tr class="border-b border-dark-600/50">
+              <td class="py-2 pr-4 text-neutral-300">Integração MCP</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Plugin oficial</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">Via SDK Python</td>
+              <td class="py-2 px-3 text-center text-yellow-400 text-xs">Via SDK Python</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-4 text-neutral-300 font-semibold">Ideal para</td>
+              <td class="py-2 px-3 text-center text-blue-400 text-xs">Começar agora</td>
+              <td class="py-2 px-3 text-center text-purple-400 text-xs">Escalar (6+ meses)</td>
+              <td class="py-2 px-3 text-center text-emerald-400 text-xs">Meio-termo técnico</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção</h3>
-        <p class="text-neutral-300">Não espere ter o sistema perfeito para começar. Um arquivo markdown no Obsidian com os 3 buckets bem preenchidos já é infinitamente melhor do que memória zero. Comece simples, migre quando necessário. A complexidade da infraestrutura deve seguir a maturidade do uso, não preceder.</p>
+
+      <!-- Critérios de decisão -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-dark-800 rounded-xl border border-blue-500/30 p-4">
+          <div class="text-blue-400 font-semibold text-sm mb-2">Use Obsidian se:</div>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li>✓ Está começando agora</li>
+            <li>✓ Volume menor que 300 arquivos</li>
+            <li>✓ Prefere controle e privacidade total</li>
+            <li>✓ Não tem conhecimento técnico de Python</li>
+          </ul>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-purple-500/30 p-4">
+          <div class="text-purple-400 font-semibold text-sm mb-2">Use Pinecone se:</div>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li>✓ Tem 1000+ documentos</li>
+            <li>✓ Precisa de busca semântica ("encontre tudo sobre X")</li>
+            <li>✓ Tem skills que buscam contexto dinâmico</li>
+            <li>✓ Tem desenvolvedor ou sabe Python</li>
+          </ul>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-emerald-400 font-semibold text-sm mb-2">Use Chroma se:</div>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li>✓ Quer busca semântica mas mantendo dados locais</li>
+            <li>✓ Tem conhecimento básico de Python</li>
+            <li>✓ Volume entre 500-5000 documentos</li>
+            <li>✓ Quer gratuito mas com poder de busca</li>
+          </ul>
+        </div>
       </div>
     </section>
 
+    <!-- TÓPICO 6 -->
     <section id="topico-6" class="mb-16">
       <div class="flex items-center space-x-4 mb-6">
         <span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
         <h2 class="text-2xl font-bold">🏗️ Construindo seu Memory OS</h2>
       </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">A implementação do Memory OS é um processo de <strong class="text-blue-400">4 semanas para construção inicial</strong> mais um ritual semanal de manutenção. O investimento inicial é de algumas horas; o retorno é cumulativo ao longo de meses e anos de uso.</p>
-      <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">🏗️</span> Roadmap de Implementação</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semana 1:</strong> Criar Bucket 2 — reunir materiais fundadores, escrever filosofia e perfil de audiência</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semana 2:</strong> Criar Bucket 3 — documentar foco atual, decisões recentes e prioridades</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semana 3:</strong> Começar Bucket 1 — arquivo 3-5 conversas estratégicas relevantes do passado</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semana 4:</strong> Integrar com skills — configurar o Claude para ler os buckets no início de cada sessão</span></li>
-          <li class="flex items-start space-x-2"><span class="text-blue-400 mt-1">•</span><span><strong>Semanal:</strong> Atualizar Bucket 3 (15 min) e arquivar conversas relevantes no Bucket 1 (5 min)</span></li>
-        </ul>
+      <p class="text-neutral-300 mb-6 leading-relaxed">A implementação do Memory OS é um processo de 4 semanas para construção inicial mais um ritual semanal de manutenção. O investimento inicial é de algumas horas; o retorno é cumulativo ao longo de meses e anos de uso.</p>
+
+      <!-- Estrutura de pastas completa do Memory OS -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">Estrutura completa do Memory OS</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Estrutura de Pastas</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>~/memory-os/
+├── README.md                    # Como usar este sistema
+│
+├── bucket1-conversations/       # BUCKET 1: Conversas arquivadas
+│   ├── 2026-04/
+│   │   ├── 2026-04-29-estrategia-q2.md
+│   │   └── 2026-04-22-revisao-conteudo.md
+│   └── 2026-03/
+│       └── 2026-03-15-planejamento-anual.md
+│
+├── bucket2-knowledge/           # BUCKET 2: Conhecimento permanente
+│   ├── philosophy/
+│   │   ├── principles.md
+│   │   └── manifesto.md
+│   ├── audience/
+│   │   ├── primary-persona.md
+│   │   └── pain-map.md
+│   ├── brand/
+│   │   └── voice-guide.md
+│   └── frameworks/
+│       └── content-frameworks.md
+│
+├── bucket3-current/             # BUCKET 3: Estado atual
+│   ├── strategic-profile.md    # ARQUIVO PRINCIPAL (atualizar semanalmente)
+│   ├── active-projects.md      # Projetos em andamento
+│   └── experiments-log.md      # Hipóteses e resultados
+│
+└── skills/                      # Skills que usam o Memory OS
+    ├── weekly-planning.md
+    ├── content-creation.md
+    └── strategic-review.md</code></pre>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Memory OS ativo</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Claude "conhece" seu histórico</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Consistência entre sessões</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Valor cresce com o tempo</span></li>
-          </ul>
+
+      <!-- Passo a passo de setup com comandos reais -->
+      <div class="space-y-4 mb-6">
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm text-blue-400 font-bold">1</div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-4 border border-dark-600">
+            <h4 class="font-semibold text-white text-sm mb-1">Semana 1 — Criar estrutura e Bucket 2</h4>
+            <div class="bg-dark-900 rounded p-2 font-mono text-xs text-neutral-300 mb-2">mkdir -p ~/memory-os/{bucket1-conversations,bucket2-knowledge/{philosophy,audience,brand,frameworks},bucket3-current,skills}</div>
+            <p class="text-xs text-neutral-400">Depois: escreva principles.md, primary-persona.md e voice-guide.md. Esses 3 arquivos já resolvem 80% dos problemas de consistência.</p>
+          </div>
         </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Sem Memory OS</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Reinício a cada sessão</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Inconsistência crônica</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Valor constante (não cresce)</span></li>
-          </ul>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm text-blue-400 font-bold">2</div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-4 border border-dark-600">
+            <h4 class="font-semibold text-white text-sm mb-1">Semana 2 — Criar Bucket 3 (strategic-profile.md)</h4>
+            <p class="text-xs text-neutral-400">Use o template abaixo. Preencha com estado atual real: métricas de hoje, projetos ativos, foco dos próximos 30 dias, restrições e decisões recentes.</p>
+          </div>
         </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm text-blue-400 font-bold">3</div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-4 border border-dark-600">
+            <h4 class="font-semibold text-white text-sm mb-1">Semana 3 — Começar Bucket 1</h4>
+            <p class="text-xs text-neutral-400">Archive 3-5 conversas estratégicas importantes do passado. Use o prompt: "Resuma esta conversa no formato do meu Memory OS com decisões, insights e data."</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-sm text-blue-400 font-bold">4</div>
+          <div class="flex-1 bg-dark-800 rounded-xl p-4 border border-dark-600">
+            <h4 class="font-semibold text-white text-sm mb-1">Semana 4 — Integrar com skills existentes</h4>
+            <p class="text-xs text-neutral-400">Adicione nas suas skills: "Antes de executar, leia memory-os/bucket3/strategic-profile.md e memory-os/bucket2/audience/primary-persona.md". Teste se o contexto aparece nos outputs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template de strategic-profile.md para copiar -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">strategic-profile-template.md — copie e preencha</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Template</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Perfil Estratégico Atual — [Seu Nome]
+Última atualização: [data] | Próxima revisão: [data + 7 dias]
+
+## ESTADO ATUAL DO NEGÓCIO
+Negócio/Canal: [nome]
+Métrica principal hoje: [número] | Meta: [número]
+Receita mensal: [valor] | Meta: [valor]
+Produto principal: [nome] — [preço]
+Em desenvolvimento: [nome] — [prazo]
+
+## FOCO DOS PRÓXIMOS 30 DIAS
+Objetivo único: [descrever]
+Por que esse foco: [justificativa]
+
+## PROJETOS EM ANDAMENTO
+1. [Projeto] — Status: [X%] — Bloqueio: [se houver]
+2. [Projeto] — Status: [X%] — Prazo: [data]
+
+## MÉTRICAS ALVO (esta semana)
+- [Métrica 1]: >[valor]
+- [Métrica 2]: >[valor]
+
+## DECISÕES RECENTES (últimas 2 semanas)
+- [Data]: [decisão] — Motivo: [raciocínio]
+- [Data]: [decisão] — Motivo: [raciocínio]
+
+## RESTRIÇÕES ATUAIS
+- NÃO fazer: [restrição 1]
+- NÃO negociar: [restrição 2]
+- Orçamento máximo: [valor]
+
+## HIPÓTESES ATIVAS
+1. [Hipótese] — Testando com: [método] — Prazo: [data]</code></pre>
       </div>
     </section>
 
+    <!-- RESUMO -->
     <section class="mb-12">
       <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
         <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 2.3</h2>
         <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Memória zero</strong><span class="text-neutral-400"> — cada sessão recomeça do zero, perdendo contexto, consistência e valor acumulado</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bucket 1</strong><span class="text-neutral-400"> — conversas estratégicas arquivadas seletivamente para referência futura</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bucket 2</strong><span class="text-neutral-400"> — conhecimento permanente: filosofia, audiência, referências estáveis ao longo do tempo</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bucket 3</strong><span class="text-neutral-400"> — perfil estratégico atual: foco, decisões recentes, prioridades do momento</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Obsidian vs Pinecone</strong><span class="text-neutral-400"> — comece com markdown local, migre para vetorial quando o volume justificar</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Roadmap de 4 semanas</strong><span class="text-neutral-400"> para construção inicial + ritual semanal de 20 min para manutenção</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Custo real da memória zero</strong><span class="text-neutral-400"> — 5 min × 10 sessões × 22 dias = 18,3 horas/mês desperdiçadas em recontextualização</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bucket 1 — Conversas</strong><span class="text-neutral-400"> — arquivo markdown com metadata, decisões e insights; criado com prompt de 2 minutos ao final de cada sessão</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bucket 2 — Conhecimento permanente</strong><span class="text-neutral-400"> — philosophy/principles, audience/persona, brand/voice; atualizado raramente, mas lido sempre</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Bucket 3 — Perfil estratégico atual</strong><span class="text-neutral-400"> — documento vivo com estado atual, foco 30 dias, projetos, métricas, decisões recentes e restrições</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Obsidian para começar</strong><span class="text-neutral-400">, Chroma para busca local, Pinecone para escala — maioria nunca precisa sair do Obsidian</span></div></div>
+          <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-white">Setup em 4 semanas</strong><span class="text-neutral-400">: estrutura → Bucket 2 → Bucket 3 → Bucket 1 → integrar com skills</span></div></div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
           <h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3>

@@ -135,25 +135,68 @@
         <h2 class="text-2xl font-bold">🧩 O que é uma "skill" no Claude Code</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Uma <strong class="text-emerald-400">skill no Claude Code</strong> é um arquivo Markdown que contém instruções estruturadas sobre como executar uma tarefa específica. Quando você digita <code class="bg-dark-700 px-2 py-1 rounded text-sm">/nome-skill</code>, o Claude carrega esse arquivo e segue as instruções como uma receita de comportamento especializado.
+        Uma <strong class="text-emerald-400">skill no Claude Code</strong> é um arquivo Markdown (<code class="bg-dark-700 px-2 py-1 rounded text-sm font-mono">.md</code>) armazenado na pasta <code class="bg-dark-700 px-2 py-1 rounded text-sm font-mono">.claude/commands/</code> do seu projeto. Quando você digita <code class="bg-dark-700 px-2 py-1 rounded text-sm font-mono">/nome-skill</code>, o Claude carrega esse arquivo inteiro como contexto de instrução e executa o comportamento descrito nele.
       </p>
+
+      <!-- Bloco de código: skill file real -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">.claude/commands/youtube-titles.md</span>
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">Skill File — Exemplo Básico</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Skill: YouTube Title Generator
+
+Você é um especialista em YouTube.
+Crie títulos virais para vídeos.
+Use palavras de impacto.</code></pre>
+      </div>
+
+      <p class="text-neutral-400 text-sm mb-6 italic">Este arquivo acima é o que a maioria das pessoas cria. Em 7 dias, param de usar. Vamos entender por quê — e o que fazer diferente.</p>
+
+      <!-- Diagrama de fluxo -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-4 font-semibold">Como uma Skill é Processada pelo Claude Code</h4>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2 flex-wrap">
+          <div class="bg-blue-500/20 border border-blue-500/30 rounded-lg px-4 py-3 text-sm text-blue-300 font-medium">
+            <div class="text-xs text-blue-400 mb-1">Usuário digita</div>
+            /youtube-titles
+          </div>
+          <span class="text-neutral-600 text-xl hidden sm:block">→</span>
+          <div class="bg-purple-500/20 border border-purple-500/30 rounded-lg px-4 py-3 text-sm text-purple-300 font-medium">
+            <div class="text-xs text-purple-400 mb-1">Claude lê</div>
+            youtube-titles.md
+          </div>
+          <span class="text-neutral-600 text-xl hidden sm:block">→</span>
+          <div class="bg-yellow-500/20 border border-yellow-500/30 rounded-lg px-4 py-3 text-sm text-yellow-300 font-medium">
+            <div class="text-xs text-yellow-400 mb-1">Contexto se funde</div>
+            Skill + Input do usuário
+          </div>
+          <span class="text-neutral-600 text-xl hidden sm:block">→</span>
+          <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-lg px-4 py-3 text-sm text-emerald-400 font-medium">
+            <div class="text-xs text-emerald-500 mb-1">Output gerado</div>
+            Resposta especializada
+          </div>
+        </div>
+        <p class="text-xs text-neutral-500 mt-4">O arquivo .md inteiro vira contexto de instrução. Quanto mais rico o arquivo, mais especializado o comportamento.</p>
+      </div>
+
       <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏗️</span> Anatomia de uma Skill</h3>
-        <p class="text-neutral-300 mb-4">Toda skill tem três componentes essenciais que determinam como ela se comporta:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Cabeçalho de instrução:</strong> Define o contexto e o papel que o Claude deve assumir</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Regras de comportamento:</strong> Especifica o que fazer, como fazer e o que evitar</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Formato de saída:</strong> Determina a estrutura e o estilo do resultado esperado</span></li>
-        </ul>
-      </div>
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Como Skills São Processadas</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li><strong>Carregamento:</strong> O arquivo .md é lido como parte do contexto da conversa</li>
-          <li><strong>Fusão:</strong> As instruções se combinam com o input do usuário no momento do uso</li>
-          <li><strong>Execução:</strong> O Claude aplica o comportamento descrito na skill</li>
-          <li><strong>Saída:</strong> O resultado segue as especificações definidas no arquivo</li>
-        </ul>
+        <p class="text-neutral-300 mb-4">Toda skill tem três componentes essenciais. A diferença entre uma skill fraca e uma poderosa está na profundidade de cada componente:</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-dark-700/50 rounded-lg p-4 border border-dark-600">
+            <div class="text-emerald-400 font-semibold mb-2">1. Cabeçalho de instrução</div>
+            <p class="text-xs text-neutral-400">Define o contexto e o papel. Uma skill fraca coloca "você é um especialista". Uma skill poderosa define quem, para quem, com que conhecimento específico.</p>
+          </div>
+          <div class="bg-dark-700/50 rounded-lg p-4 border border-dark-600">
+            <div class="text-emerald-400 font-semibold mb-2">2. Regras de comportamento</div>
+            <p class="text-xs text-neutral-400">Especifica o que fazer, como fazer e o que evitar. Skills poderosas têm regras baseadas em aprendizados reais, não suposições genéricas.</p>
+          </div>
+          <div class="bg-dark-700/50 rounded-lg p-4 border border-dark-600">
+            <div class="text-emerald-400 font-semibold mb-2">3. Formato de saída</div>
+            <p class="text-xs text-neutral-400">Determina a estrutura e o estilo do resultado. Skills poderosas definem exatamente o que entregar, em que formato, com que critérios de qualidade.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -164,36 +207,98 @@
         <h2 class="text-2xl font-bold">💔 Por que a maioria das skills falha</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        A falha mais comum é tratar uma skill como um simples <strong class="text-emerald-400">prompt salvo em arquivo</strong>. Esse equívoco fundamental produz resultados genéricos, inconsistentes e que rapidamente deixam de ser úteis na prática profissional.
+        A falha mais comum é tratar uma skill como um simples <strong class="text-emerald-400">prompt salvo em arquivo</strong>. Esse equívoco fundamental produz resultados genéricos, inconsistentes e que rapidamente deixam de ser úteis na prática.
       </p>
+
+      <!-- Cenário real: Lucas -->
+      <div class="bg-dark-700/50 rounded-xl border border-dark-600 p-6 mb-6">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-lg">👤</div>
+          <div>
+            <div class="font-semibold text-white">Lucas Ferreira</div>
+            <div class="text-xs text-neutral-400">Criador de conteúdo, 80k seguidores no YouTube — nicho de produtividade e tecnologia</div>
+          </div>
+        </div>
+        <p class="text-neutral-300 text-sm italic">"Antes eu tinha uma skill chamada /youtube que só dizia 'você é um especialista em YouTube, crie títulos virais'. Depois de uma semana, parei de usar porque os resultados eram piores que digitar direto no ChatGPT. Eu precisava corrigir tudo manualmente, porque a skill não sabia nada sobre o meu canal, minha audiência, ou quais títulos historicamente performaram bem para mim."</p>
+      </div>
+
+      <!-- Comparação antes/depois: skill fraca vs skill forte -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Skill Fraca — o que o Lucas tinha</div>
+          <pre class="text-xs text-neutral-400 font-mono whitespace-pre-wrap"># YouTube Titles
+
+Você é um especialista em YouTube.
+Crie títulos virais para vídeos.
+Use palavras de impacto como:
+"INCRÍVEL", "VOCÊ NÃO VAI ACREDITAR",
+"O SEGREDO QUE NINGUÉM TE CONTA"</pre>
+          <div class="mt-3 text-xs text-red-400">3 linhas genéricas. Zero contexto. Zero resultado.</div>
+        </div>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Super Skill — o que transforma</div>
+          <pre class="text-xs text-neutral-300 font-mono whitespace-pre-wrap"># YouTube Title Generator — Canal Lucas
+
+## Contexto do canal
+- 80k inscritos, nicho: produtividade+tech
+- Audiência: profissionais 28-42 anos
+- Tom: direto, sem hype, baseado em dados
+- CTR médio atual: 4.2%
+
+## Títulos que mais performaram (CTR >7%)
+- "Como eu processo 200 emails em 20min"
+- "Notion vs Obsidian: testei os dois por 90 dias"
+- "3 ferramentas que substituíram meu time"
+
+## Regras de título
+- Máximo 60 caracteres
+- Números específicos > números redondos
+- Evitar: "INCRÍVEL", "CHOCANTE", clickbait
+- Incluir: resultado concreto ou comparação
+
+## Formato de saída
+Gere 5 opções variando:
+1. Resultado numérico direto
+2. Comparação/versus
+3. Processo/como fazer
+4. Tempo específico
+5. Pergunta provocativa</pre>
+          <div class="mt-3 text-xs text-emerald-400">Contexto real. Dados históricos. Regras precisas.</div>
+        </div>
+      </div>
+
       <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🔍</span> Os 4 Pecados Capitais das Skills</h3>
         <p class="text-neutral-300 mb-4">Toda skill fracassada compartilha pelo menos um desses problemas estruturais:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Ausência de contexto:</strong> Não sabe para quem trabalha, qual é o negócio, qual é o objetivo</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Sem dados externos:</strong> Trabalha apenas com o conhecimento interno do modelo, que pode estar desatualizado</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Memória zero:</strong> Cada uso começa do zero, sem aprender com iterações anteriores</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Sem evolução:</strong> Permanece igual ao primeiro dia, independente do feedback recebido</span></li>
-        </ul>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Skill eficaz</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Conhece o negócio em profundidade</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Acessa dados e ferramentas externas</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Aprende com cada uso</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Melhora com feedback explícito</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Skill falha</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Instrução genérica sem contexto</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Depende apenas do modelo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Reinicia do zero toda vez</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Permanece estática com o tempo</span></li>
-          </ul>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex items-start space-x-3 bg-dark-700/30 rounded-lg p-4">
+            <span class="text-2xl">🎯</span>
+            <div>
+              <div class="font-semibold text-red-400 text-sm mb-1">Ausência de contexto</div>
+              <p class="text-xs text-neutral-400">Não sabe para quem trabalha, qual é o negócio, qual é o objetivo. Resultado: saída genérica que qualquer pessoa no mundo poderia obter.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-700/30 rounded-lg p-4">
+            <span class="text-2xl">📡</span>
+            <div>
+              <div class="font-semibold text-red-400 text-sm mb-1">Sem dados externos</div>
+              <p class="text-xs text-neutral-400">Trabalha apenas com o conhecimento interno do modelo, que pode estar desatualizado em meses. Análises baseadas em suposições, não fatos.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-700/30 rounded-lg p-4">
+            <span class="text-2xl">🧠</span>
+            <div>
+              <div class="font-semibold text-red-400 text-sm mb-1">Memória zero</div>
+              <p class="text-xs text-neutral-400">Cada uso começa do zero, sem aprender com iterações anteriores. Você explica o mesmo contexto repetidamente.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3 bg-dark-700/30 rounded-lg p-4">
+            <span class="text-2xl">🔄</span>
+            <div>
+              <div class="font-semibold text-red-400 text-sm mb-1">Sem evolução</div>
+              <p class="text-xs text-neutral-400">Permanece idêntica ao primeiro dia, independente do feedback recebido ou dos resultados obtidos.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -205,21 +310,79 @@
         <h2 class="text-2xl font-bold">⚡ O potencial desperdiçado</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O Claude Code foi projetado para agir como um <strong class="text-emerald-400">agente especializado autônomo</strong>, capaz de usar ferramentas, acessar dados, tomar decisões e executar tarefas complexas em sequência. Skills mal construídas transformam esse poder em um simples gerador de texto.
+        O Claude Code foi projetado para agir como um <strong class="text-emerald-400">agente especializado autônomo</strong>, capaz de usar ferramentas, acessar dados em tempo real, tomar decisões e executar tarefas complexas em sequência. Skills mal construídas transformam esse poder em um simples gerador de texto.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🚀</span> O Que o Claude Code Pode Fazer</h3>
-        <p class="text-neutral-300 mb-4">Quando configurado corretamente, o Claude Code pode operar como um verdadeiro colaborador digital:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Usar ferramentas:</strong> Acessar APIs, ler arquivos, executar código, navegar na web</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Raciocinar em múltiplas etapas:</strong> Planejar, executar e verificar resultados</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Adaptar-se ao contexto:</strong> Ajustar comportamento baseado em dados e feedback</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Operar com autonomia supervisionada:</strong> Tomar decisões dentro de limites definidos</span></li>
-        </ul>
+
+      <!-- Diagrama: skill como gerador de texto vs skill como agente -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-5 font-semibold">Skill como Gerador de Texto vs Skill como Agente Especializado</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Skill como gerador de texto</div>
+            <div class="flex flex-col gap-2">
+              <div class="bg-dark-700 rounded-lg px-4 py-2 text-sm text-neutral-400 border border-dark-600">Input do usuário</div>
+              <div class="flex justify-center text-neutral-600">↓</div>
+              <div class="bg-red-900/20 border border-red-500/30 rounded-lg px-4 py-2 text-sm text-red-300">Instrução genérica de 3 linhas</div>
+              <div class="flex justify-center text-neutral-600">↓</div>
+              <div class="bg-dark-700 rounded-lg px-4 py-2 text-sm text-neutral-400 border border-dark-600">Texto genérico gerado</div>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Skill como agente especializado</div>
+            <div class="flex flex-col gap-2">
+              <div class="bg-dark-700 rounded-lg px-4 py-2 text-sm text-neutral-300 border border-dark-600">Input do usuário</div>
+              <div class="flex justify-center text-neutral-600">↓</div>
+              <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-lg px-4 py-2 text-sm text-emerald-300">Contexto estratégico profundo</div>
+              <div class="flex justify-center text-neutral-600">↓</div>
+              <div class="bg-blue-900/20 border border-blue-500/30 rounded-lg px-4 py-2 text-sm text-blue-300">WebSearch + análise de dados</div>
+              <div class="flex justify-center text-neutral-600">↓</div>
+              <div class="bg-purple-900/20 border border-purple-500/30 rounded-lg px-4 py-2 text-sm text-purple-300">Memória de sessões anteriores</div>
+              <div class="flex justify-center text-neutral-600">↓</div>
+              <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-lg px-4 py-2 text-sm text-emerald-300 font-semibold">Análise + decisão + output preciso</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- Skill com ferramentas: exemplo de código -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">.claude/commands/youtube-trend-analysis.md</span>
+          <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">Skill com Ferramentas</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># YouTube Trend Analysis — Com Dados Reais
+
+## Missão
+Analisar tendências do momento e identificar
+oportunidades de conteúdo baseadas em dados reais,
+não suposições.
+
+## Processo de execução (use as ferramentas)
+
+### Passo 1 — Coletar dados atuais
+Use WebSearch para buscar:
+- "{tema} trends YouTube 2024 site:trends.google.com"
+- "most viewed {nicho} youtube this week"
+- "{tema} reddit discussion this week"
+
+### Passo 2 — Verificar concorrentes
+Use WebFetch em:
+- socialblade.com/youtube/c/{canal-concorrente}
+- Extrair: últimos 10 títulos, views por vídeo
+
+### Passo 3 — Cruzar com histórico do canal
+Compare os dados externos com a memória do canal
+(arquivo: .claude/memory/channel-performance.md)
+
+## Output esperado
+- Top 3 oportunidades com dados de volume
+- Ângulo único para o canal baseado no histórico
+- Título sugerido com estimativa de CTR</code></pre>
+      </div>
+
       <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica Prática</h3>
-        <p class="text-neutral-300">Antes de criar uma skill, escreva em uma frase o que ela fará que um humano competente faria. Se a resposta for "apenas escrever texto", você está construindo uma utility skill. Se envolver análise, decisão e execução, você está no território das super skills.</p>
+        <p class="text-neutral-300">Antes de criar uma skill, escreva em uma frase o que ela fará que um humano competente faria. Se a resposta for "apenas escrever texto", você está construindo uma utility skill básica. Se envolver busca de dados, análise, decisão e execução sequencial, você está no território das super skills.</p>
       </div>
     </section>
 
@@ -232,35 +395,96 @@
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Uma skill para criação de conteúdo que não conhece o <strong class="text-emerald-400">canal, a audiência, o estilo e o histórico de performance</strong> produz conteúdo que qualquer pessoa com acesso ao Claude poderia gerar. O contexto estratégico é o que transforma uma ferramenta genérica em um ativo proprietário.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏢</span> O Que é Contexto Estratégico</h3>
-        <p class="text-neutral-300 mb-4">Contexto estratégico é o conjunto de informações que fazem uma skill trabalhar para você especificamente:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Perfil do negócio:</strong> Nicho, posicionamento, proposta de valor, diferenciais</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Perfil da audiência:</strong> Quem são, o que querem, o que as motiva, o que as trava</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Histórico de decisões:</strong> O que funcionou, o que não funcionou e por quê</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Objetivos atuais:</strong> Metas de curto e longo prazo que a skill deve apoiar</span></li>
-        </ul>
-      </div>
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <span class="text-emerald-400 font-bold">1</span>
-          </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Exemplo: Skill sem contexto</h4>
-            <p class="text-sm text-neutral-400 mb-3">Instrução genérica</p>
-            <p class="text-neutral-300 text-sm">"Crie um título atraente para um vídeo do YouTube sobre IA"</p>
+
+      <!-- Comparação antes/depois: skill genérica vs skill com contexto real -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Skill Genérica de YouTube</div>
+          <pre class="text-xs text-neutral-400 font-mono whitespace-pre-wrap"># YouTube Content Creator
+
+Você é um especialista em criação
+de conteúdo para YouTube.
+
+Quando eu pedir um título, crie
+títulos virais e chamativos.
+
+Quando pedir uma descrição, escreva
+descrições otimizadas para SEO.
+
+Sempre use emojis para engajamento.</pre>
+          <div class="mt-3 p-3 bg-red-900/30 rounded text-xs text-red-300">
+            <strong>Output real gerado:</strong><br>
+            "🔥 INCRÍVEL! Como a IA vai MUDAR sua vida em 2024 (Você não vai acreditar!) 🤯"
           </div>
         </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <span class="text-emerald-400 font-bold">2</span>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Skill com Contexto Estratégico Real</div>
+          <pre class="text-xs text-neutral-300 font-mono whitespace-pre-wrap"># YouTube — Canal Pedro Marques Tech
+
+## Quem sou eu
+Pedro Marques, dev sênior 34 anos.
+Canal sobre ferramentas de dev e IA.
+150k inscritos desde Mar/2023.
+
+## Audiência
+- Devs pleno/sênior (25-40 anos)
+- Buscam: produtividade, ferramentas novas
+- Odeiam: hype sem substância
+- Engajam: benchmarks, comparações reais
+
+## Tom de voz
+- Direto, técnico mas acessível
+- Zero sensacionalismo
+- Dados > opinião
+- Humor seco ocasional
+
+## Histórico de performance
+Títulos com CTR > 8%:
+- "Testei o Cursor AI por 30 dias (dados reais)"
+- "Por que parei de usar VS Code"
+- "4 extensões que uso todo dia em 2024"
+
+## Regras absolutas
+- NUNCA usar caps lock excessivo
+- NUNCA prometer "vida mudada"
+- SEMPRE incluir dado específico</pre>
+          <div class="mt-3 p-3 bg-emerald-900/30 rounded text-xs text-emerald-300">
+            <strong>Output com contexto:</strong><br>
+            "Testei 6 IAs de código por 2 semanas: qual ganhou (com benchmarks)"
           </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Exemplo: Skill com contexto estratégico</h4>
-            <p class="text-sm text-neutral-400 mb-3">Instrução contextualizada</p>
-            <p class="text-neutral-300 text-sm">"Crie um título para canal de 150k inscritos, audiência de profissionais 30-45 anos, estilo direto e sem hype, baseado nos 10 títulos com mais CTR histórico do canal..."</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏢</span> Os 4 Eixos do Contexto Estratégico</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 text-lg mt-1">①</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Perfil do negócio/canal</div>
+              <p class="text-xs text-neutral-400 mt-1">Nicho, posicionamento, proposta de valor, diferenciais. Sem isso, a skill não sabe para onde está trabalhando.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 text-lg mt-1">②</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Perfil da audiência</div>
+              <p class="text-xs text-neutral-400 mt-1">Quem são, o que querem, o que os motiva, o que os trava. A audiência é o filtro de qualidade de todo output.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 text-lg mt-1">③</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Histórico de decisões</div>
+              <p class="text-xs text-neutral-400 mt-1">O que funcionou, o que não funcionou e por quê. Dados históricos reais valem mais do que qualquer teoria.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 text-lg mt-1">④</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Objetivos atuais</div>
+              <p class="text-xs text-neutral-400 mt-1">Metas de curto e longo prazo que a skill deve apoiar. O contexto muda com o momento estratégico.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -275,19 +499,69 @@
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Por padrão, cada uso de uma skill começa sem memória das interações anteriores. Isso significa que <strong class="text-emerald-400">cada invocação reinventa a roda</strong> — você explica o contexto novamente, o Claude reprocessa decisões já tomadas e o aprendizado acumulado desaparece.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🧠</span> O Custo da Memória Zero</h3>
-        <p class="text-neutral-300 mb-4">Cada vez que uma skill esquece o contexto, você paga um custo composto:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Tempo desperdiçado:</strong> Recontextualização a cada uso</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Qualidade inconsistente:</strong> Resultados variam sem razão aparente</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Aprendizado perdido:</strong> Insights de sessões anteriores não são aproveitados</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Decisões repetidas:</strong> Refazendo análises que já foram feitas antes</span></li>
-        </ul>
+
+      <!-- Diagrama: memória efêmera vs Memory OS -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-5 font-semibold">Memória Efêmera vs Memory OS — Diferença na Prática</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Memória Efêmera (padrão)</div>
+            <div class="flex flex-col gap-1">
+              <div class="bg-red-900/20 border border-red-500/30 rounded-lg px-3 py-2 text-xs text-neutral-300">Sessão 1: "Prefiro listas, não parágrafos"</div>
+              <div class="flex justify-center text-red-500 text-lg">✗ esqueceu</div>
+              <div class="bg-red-900/20 border border-red-500/30 rounded-lg px-3 py-2 text-xs text-neutral-300">Sessão 2: "Prefiro listas, não parágrafos"</div>
+              <div class="flex justify-center text-red-500 text-lg">✗ esqueceu</div>
+              <div class="bg-red-900/20 border border-red-500/30 rounded-lg px-3 py-2 text-xs text-neutral-300">Sessão 3: "Prefiro listas, não parágrafos"</div>
+              <div class="flex justify-center text-red-500 text-lg">✗ esqueceu</div>
+              <div class="bg-dark-700 rounded-lg px-3 py-2 text-xs text-neutral-500 text-center">∞ repete para sempre</div>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Memory OS (com persistência)</div>
+            <div class="flex flex-col gap-1">
+              <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-lg px-3 py-2 text-xs text-neutral-300">Sessão 1: "Prefiro listas, não parágrafos"</div>
+              <div class="flex justify-center text-emerald-400 text-lg">↓ salvo em memory.md</div>
+              <div class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-xs text-neutral-400 font-mono">memory.md: formato = listas</div>
+              <div class="flex justify-center text-emerald-400 text-lg">↓ carregado automaticamente</div>
+              <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-lg px-3 py-2 text-xs text-emerald-300">Sessão 2, 3, 10...: já usa listas sem pedir</div>
+              <div class="bg-dark-700 rounded-lg px-3 py-2 text-xs text-emerald-400 text-center font-semibold">Contexto acumula. Qualidade cresce.</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção</h3>
-        <p class="text-neutral-300">O problema da memória zero não é apenas de conveniência — é um problema estratégico. Skills sem memória não constroem conhecimento sobre o seu negócio ao longo do tempo, tornando-se ativos de depreciação acelerada em vez de ativos de valor crescente.</p>
+
+      <!-- Cenário: Mariana -->
+      <div class="bg-dark-700/50 rounded-xl border border-dark-600 p-6 mb-6">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-lg">👤</div>
+          <div>
+            <div class="font-semibold text-white">Mariana Souza</div>
+            <div class="text-xs text-neutral-400">Consultora de marketing digital, 45k seguidores no Instagram</div>
+          </div>
+        </div>
+        <p class="text-neutral-300 text-sm italic">"Na segunda-feira eu passei 10 minutos explicando para a skill que eu prefiro usar emojis com moderação, que minha audiência é profissional, que eu não gosto de 'CTAs agressivos' e que quero sempre 3 opções por entrega. Na quarta-feira, mesma skill, tive que explicar tudo de novo do zero. Na sexta, de novo. Calculei que isso me custa 50 minutos por semana só em recontextualização."</p>
+      </div>
+
+      <!-- Cálculo do custo -->
+      <div class="bg-gradient-to-br from-red-900/20 to-dark-800 rounded-xl border border-red-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-red-400 mb-4 flex items-center"><span class="mr-2">🧮</span> O Custo Real da Memória Zero</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-dark-700/50 rounded-lg p-4 text-center border border-dark-600">
+            <div class="text-2xl font-bold text-red-400">10x</div>
+            <div class="text-xs text-neutral-400 mt-1">reconta contexto por semana</div>
+          </div>
+          <div class="bg-dark-700/50 rounded-lg p-4 text-center border border-dark-600">
+            <div class="text-2xl font-bold text-red-400">5 min</div>
+            <div class="text-xs text-neutral-400 mt-1">por recontextualização</div>
+          </div>
+          <div class="bg-dark-700/50 rounded-lg p-4 text-center border border-dark-600">
+            <div class="text-2xl font-bold text-red-400">50 min</div>
+            <div class="text-xs text-neutral-400 mt-1">perdidos por semana</div>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-dark-700/30 rounded-lg">
+          <p class="text-xs text-neutral-400">50 min/semana × 52 semanas = <strong class="text-red-400">43 horas por ano</strong> gastas explicando o que a skill deveria saber de memória. Isso é mais de uma semana de trabalho inteiro perdida por ano.</p>
+        </div>
       </div>
     </section>
 
@@ -298,34 +572,95 @@
         <h2 class="text-2xl font-bold">🔧 Skills que não usam ferramentas</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Uma skill que trabalha apenas com o conhecimento interno do Claude está operando com uma <strong class="text-emerald-400">fotografia do mundo</strong> tirada há meses. Sem acesso a dados em tempo real, APIs e ferramentas externas, ela produz análises baseadas em suposições, não em fatos verificáveis.
+        Uma skill que trabalha apenas com o conhecimento interno do Claude está operando com uma <strong class="text-emerald-400">fotografia do mundo</strong> tirada meses atrás. Sem acesso a dados em tempo real, APIs e ferramentas externas, ela produz análises baseadas em suposições, não em fatos verificáveis.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">👁️</span> O que Skills com Ferramentas Podem Ver</h3>
-        <p class="text-neutral-300 mb-4">Conectar skills a fontes externas transforma opiniões em análises fundamentadas:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Dados de performance:</strong> Analytics, métricas de engajamento, conversão em tempo real</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Tendências de mercado:</strong> O que está crescendo, o que está declinando agora</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Dados de concorrentes:</strong> Conteúdo publicado, estratégias visíveis, posicionamento atual</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Bases de conhecimento:</strong> Documentos internos, histórico de decisões, referências estratégicas</span></li>
-        </ul>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Com ferramentas e dados</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Segundo o analytics de ontem, vídeos sobre X têm 3x mais CTR"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>"Google Trends mostra alta de 140% em buscas sobre Y esta semana"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Análise baseada em evidências verificáveis</span></li>
-          </ul>
+
+      <!-- Comparação lado a lado: output sem dados vs com dados -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Skill sem ferramentas</div>
+          <p class="text-xs text-neutral-500 mb-3 italic">Pergunta: "Que tópicos de IA estão em alta para vídeos essa semana?"</p>
+          <div class="bg-dark-800/50 rounded-lg p-3 text-xs text-neutral-400">
+            <p>"Conteúdo sobre IA costuma performar bem no YouTube atualmente. Alguns temas populares incluem:</p>
+            <p class="mt-2">• ChatGPT e seus usos práticos<br>• Automação com IA<br>• O futuro do trabalho com IA<br>• Ferramentas de IA para produtividade</p>
+            <p class="mt-2">Esses temas geralmente têm bom engajamento com audiências técnicas..."</p>
+          </div>
+          <div class="mt-3 text-xs text-red-300">Suposições genéricas. Dados de meses atrás. Inútil para decisão real.</div>
         </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Sem ferramentas</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Conteúdo sobre IA costuma ter bom engajamento..."</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Tendências geralmente indicam que..."</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Suposições baseadas em conhecimento genérico</span></li>
-          </ul>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Skill com WebSearch + Dados Reais</div>
+          <p class="text-xs text-neutral-500 mb-3 italic">Mesma pergunta. Mesma skill. Com ferramentas habilitadas.</p>
+          <div class="bg-dark-800/50 rounded-lg p-3 text-xs text-neutral-300">
+            <p>"Analisando Google Trends e YouTube Search (dados de hoje):</p>
+            <p class="mt-2 text-emerald-400">📈 +340% essa semana:</p>
+            <p>• "Claude Projects" — lançamento ontem<br>• "Gemini 1.5 Pro context" — viral no X</p>
+            <p class="mt-2 text-blue-400">📊 Alta consistente (>100k buscas/dia):</p>
+            <p>• Cursor AI vs GitHub Copilot<br>• n8n automation workflows</p>
+            <p class="mt-2 text-yellow-400">⚡ Oportunidade para seu canal:</p>
+            <p>Nenhum canal PT-BR cobriu Claude Projects ainda. Janela de 48-72h."</p>
+          </div>
+          <div class="mt-3 text-xs text-emerald-300">Dados reais de hoje. Oportunidade específica. Decisão possível.</div>
+        </div>
+      </div>
+
+      <!-- Skill com WebFetch: exemplo de código -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">.claude/commands/trend-check.md</span>
+          <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded">Skill com WebFetch</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># Trend Check — Verificador de Tendências
+
+## Missão
+Verificar tendências reais ANTES de recomendar
+qualquer tema de conteúdo.
+
+## REGRA ABSOLUTA
+Nunca recomendar temas baseado apenas no
+conhecimento interno do modelo. Sempre buscar
+dados externos antes de qualquer sugestão.
+
+## Processo obrigatório
+
+### 1. Google Trends (use WebFetch)
+URL: https://trends.google.com/trends/explore?q={tema}&geo=BR
+Extrair: interesse nos últimos 7 dias (0-100)
+
+### 2. YouTube Search Volume (use WebSearch)
+Query: "{tema} site:youtube.com/results"
+Extrair: quantidade de vídeos nos últimos 30 dias
+
+### 3. Reddit/Twitter pulse (use WebSearch)
+Query: "{tema} site:reddit.com OR site:twitter.com after:2024-01-01"
+Extrair: sentimento e volume de discussão
+
+## Formato de saída
+Para cada tema avaliado:
+- Score de tendência (1-10)
+- Dado específico que justifica o score
+- Janela de oportunidade (horas/dias)
+- Saturação de conteúdo PT-BR (baixa/média/alta)</code></pre>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🛠️</span> Ferramentas que Transformam Skills</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-start space-x-3">
+            <span class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs font-mono font-bold">WebSearch</span>
+            <p class="text-xs text-neutral-400">Busca informações atuais no Google. Tendências, notícias, volume de busca em tempo real.</p>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="bg-purple-500/20 text-purple-400 px-2 py-1 rounded text-xs font-mono font-bold">WebFetch</span>
+            <p class="text-xs text-neutral-400">Acessa URLs específicas. Google Trends, SocialBlade, analytics públicos.</p>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded text-xs font-mono font-bold">Read/Write</span>
+            <p class="text-xs text-neutral-400">Lê e salva arquivos. Base para o Memory OS — contexto persistente entre sessões.</p>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded text-xs font-mono font-bold">Bash</span>
+            <p class="text-xs text-neutral-400">Executa scripts. Processa CSVs de analytics, chama APIs externas, manipula dados.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -337,27 +672,27 @@
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Skills são arquivos Markdown</strong><span class="text-neutral-400"> que instruem o Claude Code a executar comportamentos especializados via /nome-skill</span></div>
+            <div><strong class="text-white">Skills são arquivos Markdown</strong><span class="text-neutral-400"> em .claude/commands/ que instruem o Claude Code via /nome-skill — o arquivo inteiro vira contexto de instrução</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Skills comuns falham por 4 razões</strong><span class="text-neutral-400">: sem contexto, sem dados, sem memória e sem evolução</span></div>
+            <div><strong class="text-white">Skills comuns falham por 4 razões</strong><span class="text-neutral-400">: sem contexto, sem dados externos, sem memória e sem evolução — veja o caso do Lucas (80k subs que abandonou a skill em 7 dias)</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">O potencial do Claude Code</strong><span class="text-neutral-400"> como agente é desperdiçado quando reduzido a gerador de texto genérico</span></div>
+            <div><strong class="text-white">O potencial do Claude Code</strong><span class="text-neutral-400"> como agente é desperdiçado quando reduzido a gerador de texto — ele pode usar WebSearch, WebFetch, Read/Write e Bash</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Contexto estratégico</strong><span class="text-neutral-400"> transforma uma skill de commodity em ativo proprietário do negócio</span></div>
+            <div><strong class="text-white">Contexto estratégico</strong><span class="text-neutral-400"> (perfil do canal, audiência, histórico de dados, objetivos) transforma uma skill de commodity em ativo proprietário</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Memória zero</strong><span class="text-neutral-400"> é um problema estratégico que impede a construção de valor composto</span></div>
+            <div><strong class="text-white">Memória zero custa 43 horas/ano</strong><span class="text-neutral-400"> — 10 recontextualizações × 5 min × 52 semanas. O Memory OS resolve isso com arquivos .md persistentes</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Ferramentas e dados externos</strong><span class="text-neutral-400"> são o que separa análises de opiniões nas skills mais poderosas</span></div>
+            <div><strong class="text-white">Ferramentas externas</strong><span class="text-neutral-400"> (WebSearch + WebFetch) são o que separa análises de opiniões — dados reais vs suposições de meses atrás</span></div>
           </div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">

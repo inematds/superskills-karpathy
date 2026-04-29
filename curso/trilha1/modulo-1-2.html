@@ -133,24 +133,86 @@
         <h2 class="text-2xl font-bold">🤔 Think Before Coding</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O primeiro princípio Karpathy é deceptivamente simples: <strong class="text-emerald-400">nunca comece a executar antes de compreender completamente</strong>. A IA tende a iniciar ações imediatamente ao receber uma instrução, mesmo quando o contexto é ambíguo ou incompleto. Esse comportamento gera retrabalho sistemático.
+        O primeiro princípio Karpathy é deceptivamente simples: <strong class="text-emerald-400">nunca comece a executar antes de compreender completamente</strong>. A IA tende a iniciar ações imediatamente ao receber uma instrução, mesmo quando o contexto é ambíguo. Esse comportamento gera retrabalho sistemático e custoso.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏗️</span> Como Implementar Think Before Coding</h3>
-        <p class="text-neutral-300 mb-4">Na prática, esse princípio se traduz em 3 etapas obrigatórias antes de qualquer execução:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Reformular o problema:</strong> Reescrever a tarefa com suas próprias palavras para confirmar entendimento</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Identificar ambiguidades:</strong> Listar explicitamente o que não está claro antes de assumir</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Definir critérios de sucesso:</strong> Especificar como saber quando a tarefa está concluída corretamente</span></li>
-        </ul>
+
+      <!-- Exemplo de claude.md com a regra de pensar antes de agir -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">CLAUDE.md — regra de thinking</span>
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">claude.md</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>## Princípio 1: Think Before Acting
+
+ANTES de executar qualquer tarefa, faça explicitamente:
+
+1. **Reformule o pedido**: Reescreva em suas próprias palavras
+   o que foi solicitado para confirmar entendimento.
+   Exemplo: "Entendo que você quer X porque Y, e o resultado
+   esperado é Z. Correto?"
+
+2. **Liste ambiguidades**: Se houver mais de uma interpretação
+   possível, liste todas antes de assumir uma.
+   Exemplo: "Isso pode significar A ou B — qual deles?"
+
+3. **Defina critérios de sucesso**: Antes de começar,
+   declare como saberemos que a tarefa está correta.
+   Exemplo: "Tarefa completa quando: [critério 1], [critério 2]"
+
+NUNCA comece a executar sem passar por esses 3 passos.
+Se a tarefa for simples e inequívoca, documente brevemente
+que você avaliou e por que não há ambiguidade.</code></pre>
       </div>
+
+      <!-- Comparação: pedido sem vs com thinking -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Sem Think Before — vai direto ao erro</div>
+          <div class="space-y-2 text-xs">
+            <div class="bg-dark-700/50 rounded p-2 text-blue-300">
+              <strong>Usuário:</strong> "Reescreve o script de vendas para ser mais persuasivo"
+            </div>
+            <div class="flex justify-center text-neutral-600">↓ executa imediatamente</div>
+            <div class="bg-red-900/30 rounded p-2 text-neutral-400">
+              <strong>Claude:</strong> [reescreve o script inteiro com linguagem agressiva, CTAs repetitivos, promessas grandiosas]
+            </div>
+            <div class="flex justify-center text-neutral-600">↓ resultado</div>
+            <div class="bg-dark-700/50 rounded p-2 text-red-300">
+              <strong>Usuário:</strong> "Não era isso. Queria só ajustar o tom para ser mais direto, não mudar o conteúdo todo..."
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-red-400">30 minutos de trabalho. 100% de retrabalho.</div>
+        </div>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Com Think Before — analisa primeiro</div>
+          <div class="space-y-2 text-xs">
+            <div class="bg-dark-700/50 rounded p-2 text-blue-300">
+              <strong>Usuário:</strong> "Reescreve o script de vendas para ser mais persuasivo"
+            </div>
+            <div class="flex justify-center text-neutral-600">↓ pensa em voz alta</div>
+            <div class="bg-emerald-900/30 rounded p-2 text-neutral-300">
+              <strong>Claude:</strong> "Antes de reescrever: 'persuasivo' pode significar (A) tom mais direto e assertivo mantendo estrutura, (B) adicionar técnicas de copywriting como escassez/urgência, ou (C) reformular benefícios. Qual das três?"
+            </div>
+            <div class="flex justify-center text-neutral-600">↓ resultado</div>
+            <div class="bg-dark-700/50 rounded p-2 text-emerald-300">
+              <strong>Usuário:</strong> "A — só o tom, não muda estrutura"
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-emerald-400">2 minutos de alinhamento. Entrega certa na primeira vez.</div>
+        </div>
+      </div>
+
       <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> O Impacto na Qualidade</h3>
-        <ul class="space-y-2 text-neutral-300">
-          <li><strong>Sem Think First:</strong> Até 60% das tarefas precisam de revisão significativa após a primeira entrega</li>
-          <li><strong>Com Think First:</strong> A taxa de aceitação na primeira tentativa aumenta drasticamente</li>
-          <li><strong>Benefício colateral:</strong> O processo de pensar antes expõe premissas ocultas que mudariam o resultado</li>
-        </ul>
+        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Como Instruir o Claude a Pensar em Voz Alta</h3>
+        <p class="text-neutral-300 mb-3">Adicione estas instruções ao skill file ou ao claude.md para forçar o comportamento de thinking explícito:</p>
+        <div class="bg-dark-900 rounded-lg p-3 font-mono text-xs text-neutral-300">
+          <p class="text-neutral-500 mb-2"># No início de qualquer skill complexa:</p>
+          <p>Antes de executar, mostre seu raciocínio com:</p>
+          <p>- "Interpretei o pedido como: [X]"</p>
+          <p>- "Minha abordagem será: [passos]"</p>
+          <p>- "Sucesso = quando: [critério]"</p>
+          <p>Se eu não confirmar, continue. Se discordar, corrija antes.</p>
+        </div>
       </div>
     </section>
 
@@ -161,37 +223,91 @@
         <h2 class="text-2xl font-bold">✂️ Simplicity First</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        A tendência natural — tanto humana quanto da IA — é <strong class="text-emerald-400">supercomplexificar soluções</strong>. Karpathy defende ativamente a solução mais simples que resolve o problema, sem camadas de abstração, frameworks desnecessários ou código elegante porém difícil de manter.
+        A tendência natural — tanto humana quanto da IA — é <strong class="text-emerald-400">supercomplexificar soluções</strong>. Karpathy defende ativamente a solução mais simples que resolve o problema, sem camadas de abstração desnecessárias. Isso se aplica diretamente à construção de skills.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">✂️</span> A Filosofia YAGNI Aplicada</h3>
-        <p class="text-neutral-300 mb-4">YAGNI — You Aren't Gonna Need It — é o princípio central do Simplicity First:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Construir apenas o necessário agora:</strong> Não preparar para cenários hipotéticos futuros</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Preferir legibilidade:</strong> Código que qualquer pessoa entende supera código elegante e obscuro</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Evitar over-engineering:</strong> Abstração prematura é a raiz de toda manutenção difícil</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Soluções diretas:</strong> Se pode ser resolvido com 10 linhas, não criar 100</span></li>
-        </ul>
+
+      <!-- Comparação: versão over-engineered vs versão simples -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Skill Over-Engineered — 55 linhas que travam</div>
+          <pre class="text-xs text-neutral-400 font-mono whitespace-pre-wrap"># Content Optimizer v2.3
+# Sistema Multi-Agente de Otimização
+
+## Módulo A: Análise Primária
+### Sub-módulo A1: Análise Semântica
+Realize análise TF-IDF do conteúdo...
+### Sub-módulo A2: Análise de Sentimento
+Calcule valência emocional...
+### Sub-módulo A3: Análise de Estrutura
+Mapeie hierarquia de informação...
+
+## Módulo B: Processamento Paralelo
+Execute A1, A2 e A3 simultaneamente...
+Compare resultados cross-module...
+Calcule confidence score ponderado...
+
+## Módulo C: Síntese
+Integre outputs dos 3 sub-módulos...
+Aplique matriz de ponderação...
+Gere relatório com 12 seções...
+
+[mais 35 linhas de abstração...]</pre>
+          <div class="mt-3 text-xs text-red-300">Resultado: Claude fica confuso com as próprias regras e entrega menos do que sem a skill.</div>
+        </div>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Skill Simples — 15 linhas que funcionam</div>
+          <pre class="text-xs text-neutral-300 font-mono whitespace-pre-wrap"># Content Optimizer
+
+## Tarefa
+Analise o conteúdo fornecido e sugira
+melhorias específicas.
+
+## O que verificar
+1. Clareza da ideia principal (está na abertura?)
+2. Estrutura lógica (cada parágrafo tem 1 ideia?)
+3. CTA (está claro o que o leitor deve fazer?)
+
+## Output
+Liste exatamente 3 melhorias prioritárias.
+Para cada uma: problema → solução → exemplo.
+Não invente problemas se o conteúdo estiver bom.</pre>
+          <div class="mt-3 text-xs text-emerald-300">15 linhas. Foco total. Resultado previsível. Fácil de ajustar.</div>
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Simplicity First na prática</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Começa com o MVP funcional</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Adiciona complexidade só quando necessário</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Prefere clareza à sofisticação</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Fácil de debugar e melhorar</span></li>
-          </ul>
+
+      <!-- Exemplo de abstração desnecessária + claude.md com a regra -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">CLAUDE.md — princípio Simplicity First</span>
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded">claude.md</span>
         </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Over-engineering</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Cria abstrações para um caso de uso</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Prepara para cenários que nunca chegam</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Impressiona tecnicamente mas confunde</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Difícil de manter sem o criador</span></li>
-          </ul>
-        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>## Princípio 2: Simplicity First
+
+Regras de ouro para manter simplicidade:
+
+**Na construção de respostas:**
+- Se pode ser resolvido com 1 etapa, não use 3
+- Prefira lista simples a tabela complexa
+- Prefira texto direto a estrutura elaborada
+- Não crie seções que poderiam ser uma frase
+
+**Sinal de alerta (pare e simplifique):**
+- Você está criando mais de 3 níveis de hierarquia
+- A explicação da solução é mais longa que a solução
+- Está adicionando "para cobrir todos os casos"
+- Está preparando para "cenários futuros hipotéticos"
+
+**Teste da simplicidade:**
+Antes de finalizar: "Isso poderia ser 50% menor
+e funcionar igualmente bem?" Se sim, simplifique.
+
+YAGNI — You Aren't Gonna Need It.
+Construa apenas o que é necessário AGORA.</code></pre>
+      </div>
+
+      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Por que Skills Simples Funcionam Melhor</h3>
+        <p class="text-neutral-300 text-sm">Skills complexas têm um problema fundamental: o Claude tenta seguir todas as regras ao mesmo tempo e acaba priorizando mal. Uma skill com 5 regras claras produz output 3x mais consistente do que uma skill com 20 regras elaboradas. Menos instruções, mais foco, melhor resultado.</p>
       </div>
     </section>
 
@@ -202,22 +318,122 @@
         <h2 class="text-2xl font-bold">🔪 Surgical Changes</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Mudanças cirúrgicas significa <strong class="text-emerald-400">intervir apenas onde necessário</strong>. Quando recebe uma tarefa, o Claude tende a "melhorar" outras partes do código que tocou, reorganizar estruturas que encontrou no caminho e refatorar o que não precisava ser refatorado. Karpathy define isso como um anti-padrão crítico.
+        Mudanças cirúrgicas significa <strong class="text-emerald-400">intervir apenas onde necessário</strong>. Quando recebe uma tarefa, o Claude tende a "melhorar" outras partes do trabalho que não foram pedidas. Karpathy define isso como um anti-padrão crítico que gera inconsistência e retrabalho.
       </p>
+
+      <!-- Cenário: skill que "aproveitou para melhorar" -->
+      <div class="bg-dark-700/50 rounded-xl border border-dark-600 p-6 mb-6">
+        <div class="flex items-center space-x-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center text-lg">👤</div>
+          <div>
+            <div class="font-semibold text-white">Rafael Costa</div>
+            <div class="text-xs text-neutral-400">Fundador de startup SaaS B2B, usa Claude Code para documentação e copy</div>
+          </div>
+        </div>
+        <p class="text-neutral-300 text-sm italic">"Pedi para a skill ajustar apenas o CTA do email de onboarding. Ela 'melhorou' o assunto do email, reorganizou os parágrafos, mudou o tom de voz, removeu um parágrafo que ela achou redundante — e destruiu o split test que eu tinha rodando há 3 semanas. Variante A e B agora eram a mesma coisa. Perdi todos os dados."</p>
+      </div>
+
+      <!-- Comparação: mudança cirúrgica vs mudança expansiva -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Mudança Expansiva — mexeu em tudo</div>
+          <div class="text-xs text-neutral-500 mb-2 italic">Pedido: "Melhore o CTA deste email"</div>
+          <div class="space-y-1 text-xs text-neutral-400">
+            <div class="flex items-center space-x-2">
+              <span class="text-green-400">✓</span><span>CTA ajustado</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-red-400">✗</span><span class="text-red-400">Assunto do email mudado (não pedido)</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-red-400">✗</span><span class="text-red-400">Ordem dos parágrafos reorganizada (não pedido)</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-red-400">✗</span><span class="text-red-400">Tom de voz alterado (não pedido)</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-red-400">✗</span><span class="text-red-400">Parágrafo deletado (não pedido)</span>
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-red-300">4 mudanças não solicitadas. Split test destruído.</div>
+        </div>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Mudança Cirúrgica — apenas o necessário</div>
+          <div class="text-xs text-neutral-500 mb-2 italic">Pedido: "Melhore o CTA deste email"</div>
+          <div class="space-y-1 text-xs text-neutral-300">
+            <div class="flex items-center space-x-2">
+              <span class="text-emerald-400">✓</span><span>CTA ajustado: "Saiba mais" → "Comece grátis agora"</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-neutral-600">—</span><span class="text-neutral-500">Assunto: mantido como estava</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-neutral-600">—</span><span class="text-neutral-500">Parágrafos: mantidos como estavam</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <span class="text-neutral-600">—</span><span class="text-neutral-500">Tom: mantido como estava</span>
+            </div>
+          </div>
+          <div class="mt-3 text-xs text-emerald-300">1 mudança. Exatamente o que foi pedido. Split test preservado.</div>
+        </div>
+      </div>
+
+      <!-- Instrução de mudança cirúrgica no skill file -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">fragmento de skill — instrução cirúrgica</span>
+          <span class="text-xs bg-orange-500/20 text-orange-400 px-2 py-1 rounded">Regra Crítica</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code>## REGRA DE MUDANÇA CIRÚRGICA (não negociável)
+
+Faça APENAS as mudanças explicitamente solicitadas.
+
+PROIBIDO sem autorização explícita:
+- Reorganizar estrutura ou ordem de elementos
+- Mudar tom de voz ou estilo de escrita
+- Adicionar conteúdo novo além do pedido
+- Remover conteúdo existente
+- "Melhorar" seções que não foram mencionadas
+- Corrigir erros que não afetam a tarefa principal
+
+Se identificar algo que poderia ser melhorado além
+do escopo, LISTE as sugestões no final, separadas
+com a tag [SUGESTÃO ADICIONAL]. Nunca aplique
+melhorias não solicitadas diretamente.</code></pre>
+      </div>
+
       <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🔪</span> Por Que Mudanças Menores São Mais Seguras</h3>
-        <p class="text-neutral-300 mb-4">A lógica do princípio é direta: cada mudança é um vetor de risco:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Escopo controlado:</strong> Mudança pequena = área de impacto pequena = menos chance de bug</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Rastreabilidade:</strong> Quando algo quebra, é fácil identificar qual mudança causou</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Reversibilidade:</strong> Mudanças cirúrgicas são mais fáceis de desfazer quando necessário</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Previsibilidade:</strong> O comportamento do sistema permanece previsível entre mudanças</span></li>
-        </ul>
-      </div>
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica Prática</h3>
-        <p class="text-neutral-300">Ao criar uma skill, adicione explicitamente a instrução: "Faça apenas as mudanças necessárias para resolver o problema especificado. Não refatore, reorganize ou melhore código que não foi mencionado na tarefa." Isso previne o comportamento de over-modification.
-        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 font-bold text-lg">①</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Escopo controlado</div>
+              <p class="text-xs text-neutral-400 mt-1">Mudança pequena = área de impacto pequena = menos chance de quebrar o que estava funcionando.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 font-bold text-lg">②</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Rastreabilidade</div>
+              <p class="text-xs text-neutral-400 mt-1">Quando algo dá errado, é fácil identificar qual mudança causou — porque só uma coisa mudou.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 font-bold text-lg">③</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Reversibilidade</div>
+              <p class="text-xs text-neutral-400 mt-1">Desfazer uma mudança cirúrgica leva segundos. Desfazer uma refatoração completa é um projeto.</p>
+            </div>
+          </div>
+          <div class="flex items-start space-x-3">
+            <span class="text-emerald-400 font-bold text-lg">④</span>
+            <div>
+              <div class="font-semibold text-white text-sm">Testes preservados</div>
+              <p class="text-xs text-neutral-400 mt-1">A/B tests, dados de performance e experimentos ativos permanecem válidos e comparáveis.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,34 +446,62 @@
       <p class="text-neutral-300 mb-6 leading-relaxed">
         Execução orientada a metas significa que <strong class="text-emerald-400">toda ação deve ter um critério verificável de sucesso</strong>. Sem metas claras, a execução se torna subjetiva — o Claude decide o que "bom" significa, e raramente coincide com o que você esperava.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Definindo Metas Verificáveis</h3>
-        <p class="text-neutral-300 mb-4">Uma meta verificável tem três componentes obrigatórios:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Resultado específico:</strong> O que exatamente deve existir quando a tarefa estiver concluída</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Critério de teste:</strong> Como verificar objetivamente que o resultado está correto</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Definição de done:</strong> O ponto exato em que parar — não fazer mais, não fazer menos</span></li>
-        </ul>
-      </div>
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <span class="text-emerald-400 font-bold">1</span>
-          </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Meta vaga (errado)</h4>
-            <p class="text-sm text-neutral-400 mb-3">Sem critérios verificáveis</p>
-            <p class="text-neutral-300 text-sm">"Melhore o script de vendas para ser mais persuasivo"</p>
+
+      <!-- Comparação: skill sem critérios vs skill com critérios -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-4">
+          <div class="text-xs text-red-400 font-semibold mb-3 uppercase tracking-wide">❌ Skill sem Critérios de Sucesso</div>
+          <pre class="text-xs text-neutral-400 font-mono whitespace-pre-wrap"># Script de Vendas Optimizer
+
+Analise o script de vendas fornecido
+e melhore para ser mais persuasivo.
+
+Foque na clareza e no impacto emocional.
+Certifique-se que está bem estruturado.</pre>
+          <div class="mt-3 p-3 bg-red-900/30 rounded text-xs text-red-300">
+            O que é "persuasivo"? Qual tamanho é "bem estruturado"? O Claude decide. E decide diferente a cada vez.
           </div>
         </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <span class="text-emerald-400 font-bold">2</span>
+        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-4">
+          <div class="text-xs text-emerald-400 font-semibold mb-3 uppercase tracking-wide">✅ Skill com Critérios Verificáveis</div>
+          <pre class="text-xs text-neutral-300 font-mono whitespace-pre-wrap"># Script de Vendas Optimizer
+
+## Critérios de sucesso (definition of done)
+O script está concluído quando:
+✓ Abertura: problema do cliente em 1 frase
+✓ Corpo: exatamente 3 benefícios (não 2, não 4)
+✓ Prova social: 1 dado ou depoimento específico
+✓ CTA: ação única, prazo específico
+✓ Tamanho: 150-200 palavras (±10%)
+✓ Tom: sem exclamação, sem caps lock
+
+## Output obrigatório
+1. Script revisado
+2. Checklist de critérios (✓ / ✗ para cada item)
+3. 1 linha explicando cada mudança feita</pre>
+          <div class="mt-3 text-xs text-emerald-300">6 critérios objetivos. Resultado verificável. Consistente toda vez.</div>
+        </div>
+      </div>
+
+      <!-- Exemplo de output com e sem critérios -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-5 font-semibold">Output Comparado: Vaga vs Verificável</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs text-red-400 font-semibold mb-3">Meta vaga: "seja mais persuasivo"</div>
+            <div class="bg-dark-700/50 rounded-lg p-4 border border-dark-600 text-xs text-neutral-400">
+              <p class="text-neutral-300 font-semibold mb-2">Script melhorado:</p>
+              <p>"Você está perdendo oportunidades incríveis! Nossa solução revolucionária vai transformar seus resultados. Clientes de todo o Brasil já mudaram suas vidas com nossa plataforma. Não perca mais tempo — entre em contato agora!"</p>
+              <p class="mt-3 text-red-400 italic">Ficou "persuasivo"? Talvez. É o que você queria? Improvável.</p>
+            </div>
           </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Meta verificável (correto)</h4>
-            <p class="text-sm text-neutral-400 mb-3">Com critérios objetivos</p>
-            <p class="text-neutral-300 text-sm">"Reescreva o script de vendas mantendo o mesmo tamanho (±10%), incluindo: abertura com problema do cliente, 3 benefícios específicos e CTA com urgência. Resultado: um documento .md formatado pronto para uso"</p>
+          <div>
+            <div class="text-xs text-emerald-400 font-semibold mb-3">Meta verificável: 6 critérios objetivos</div>
+            <div class="bg-dark-700/50 rounded-lg p-4 border border-dark-600 text-xs text-neutral-300">
+              <p class="text-white font-semibold mb-2">Script revisado:</p>
+              <p>"Sua equipe de vendas perde 3h/dia em tarefas manuais de follow-up. [problema] Nossa plataforma automatiza o processo em 15 minutos de configuração, reduz ciclo de venda em 40% e integra com seu CRM atual sem custo de migração. [3 benefícios] 'Fechamos 2x mais em 60 dias' — Paulo Salave, CEO da Distribuidora Salave. [prova] Agende uma demo esta semana e ganhe 30 dias grátis. [CTA + prazo]"</p>
+              <p class="mt-3 text-emerald-400">✓ Todos os 6 critérios atendidos. Exatamente 178 palavras.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -270,21 +514,97 @@
         <h2 class="text-2xl font-bold">📄 O arquivo claude.md</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        O <strong class="text-emerald-400">claude.md</strong> é o arquivo onde os princípios Karpathy se tornam comportamentos automáticos. Posicionado na raiz do projeto, ele é lido pelo Claude Code em cada sessão, estabelecendo regras que se aplicam a todas as interações sem precisar ser repetidas manualmente.
+        O <strong class="text-emerald-400">CLAUDE.md</strong> é o arquivo onde os princípios Karpathy se tornam comportamentos automáticos. Posicionado na raiz do projeto, ele é lido pelo Claude Code em cada sessão, estabelecendo regras que se aplicam a todas as interações sem precisar ser repetidas manualmente.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">📄</span> Template de claude.md com Princípios Karpathy</h3>
-        <p class="text-neutral-300 mb-4">Um claude.md bem construído para skills avançadas inclui:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Seção de contexto do negócio:</strong> Quem somos, o que fazemos, para quem</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Princípios de comportamento:</strong> Os 4 princípios Karpathy explicitados como regras</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Preferências de formato:</strong> Como estruturar respostas, que estilos evitar</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Restrições explícitas:</strong> O que nunca fazer, independente da instrução</span></li>
-        </ul>
+
+      <!-- Arquivo claude.md COMPLETO com os 4 princípios -->
+      <div class="bg-dark-900 rounded-xl border border-dark-600 p-4 mb-6 overflow-x-auto">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500 font-mono">CLAUDE.md — arquivo completo com 4 princípios Karpathy</span>
+          <span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded">Template para Copiar</span>
+        </div>
+        <pre class="text-sm text-neutral-300 font-mono whitespace-pre-wrap"><code># CLAUDE.md — Princípios Karpathy para [Nome do Projeto]
+
+## Contexto do projeto
+[Descreva aqui quem você é, qual é o projeto e o objetivo]
+
+---
+
+## PRINCÍPIO 1: Think Before Acting
+
+Antes de executar qualquer tarefa não trivial:
+1. Reformule o pedido em suas palavras para confirmar entendimento
+2. Se houver ambiguidade, pergunte antes de assumir
+3. Declare critério de sucesso: "Tarefa completa quando [X]"
+
+Para tarefas simples e claras, pode pular — mas documente
+brevemente que avaliou e não há ambiguidade.
+
+---
+
+## PRINCÍPIO 2: Simplicity First
+
+- Construa a solução mais simples que resolve o problema
+- YAGNI: não prepare para cenários hipotéticos futuros
+- Prefira clareza à sofisticação técnica
+- Se pode ser feito em 5 linhas, não faça em 20
+
+Sinal de alerta: você está criando mais de 3 níveis de
+hierarquia ou explicando a solução mais do que a solução.
+
+---
+
+## PRINCÍPIO 3: Surgical Changes
+
+Faça APENAS o que foi explicitamente solicitado.
+PROIBIDO sem permissão: reorganizar, refatorar, "melhorar"
+partes não mencionadas, adicionar/remover conteúdo extra.
+
+Se identificar melhorias adicionais, liste no final
+com a tag [SUGESTÃO]. Nunca aplique diretamente.
+
+---
+
+## PRINCÍPIO 4: Goal-Driven Execution
+
+Toda entrega deve ter critérios objetivos verificáveis.
+Antes de finalizar, confirme:
+- O resultado atende ao critério definido no início?
+- Está dentro dos limites especificados (tamanho, tom, formato)?
+- Há algo que deveria estar aqui mas não está?
+
+---
+
+## Preferências de formato
+- Respostas: listas quando há 3+ itens, parágrafos quando flui melhor
+- Código: sempre com comentários explicando o "porquê", não o "o quê"
+- Tom: direto, sem floreios, sem "certamente!" ou "ótima pergunta!"
+
+## Restrições absolutas
+- Nunca inventar dados, métricas ou citações
+- Nunca prometer resultados sem citar a fonte
+- Nunca usar jargão corporativo vazio</code></pre>
       </div>
+
+      <!-- Onde colocar o arquivo -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-4 font-semibold">Onde Colocar o CLAUDE.md</h4>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start space-x-4">
+            <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-lg px-3 py-2 text-sm text-emerald-400 font-mono whitespace-nowrap">~/projetos/meu-negocio/CLAUDE.md</div>
+            <p class="text-sm text-neutral-400 pt-1">Raiz do projeto — se aplica a todo trabalho neste projeto específico</p>
+          </div>
+          <div class="flex items-start space-x-4">
+            <div class="bg-blue-500/20 border border-blue-500/30 rounded-lg px-3 py-2 text-sm text-blue-400 font-mono whitespace-nowrap">~/.claude/CLAUDE.md</div>
+            <p class="text-sm text-neutral-400 pt-1">Pasta global do Claude — se aplica a TODOS os projetos na sua máquina</p>
+          </div>
+        </div>
+        <p class="text-xs text-neutral-500 mt-4">O Claude Code lê o CLAUDE.md da raiz do projeto automaticamente ao iniciar qualquer sessão. Sem configuração adicional necessária.</p>
+      </div>
+
       <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
         <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"><span class="mr-2">⚠️</span> Atenção</h3>
-        <p class="text-neutral-300">O claude.md não substitui as skills individuais — ele as complementa. Pense no claude.md como os "valores da empresa" e nas skills como os "procedimentos operacionais padrão". Ambos são necessários e trabalham em conjunto.</p>
+        <p class="text-neutral-300 text-sm">O CLAUDE.md não substitui as skills individuais — ele as complementa. Pense no CLAUDE.md como os "valores da empresa" que se aplicam a tudo, e nas skills como os "procedimentos operacionais" de cada tarefa específica. O CLAUDE.md define o <em>como trabalhar</em>. As skills definem o <em>o que fazer</em>.</p>
       </div>
     </section>
 
@@ -295,37 +615,77 @@
         <h2 class="text-2xl font-bold">🚀 Aplicando Karpathy no seu fluxo</h2>
       </div>
       <p class="text-neutral-300 mb-6 leading-relaxed">
-        Princípios só valem quando traduzidos em comportamentos concretos e repetíveis. A implementação prática dos 4 princípios Karpathy requer <strong class="text-emerald-400">rituais de verificação</strong> que se tornam automáticos com o tempo.
+        Princípios só valem quando traduzidos em comportamentos concretos. A implementação prática dos 4 princípios Karpathy requer um <strong class="text-emerald-400">ritual de verificação</strong> que se torna automático com o tempo. Veja como aplicar na prática com um exemplo real.
       </p>
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🔄</span> Checklist de Qualidade Karpathy</h3>
-        <p class="text-neutral-300 mb-4">Antes de finalizar qualquer skill ou tarefa, verificar:</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>[Think]</strong> Entendi completamente o que foi pedido antes de agir?</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>[Simple]</strong> Existe uma solução mais simples que resolveria o mesmo problema?</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>[Surgical]</strong> Fiz apenas as mudanças necessárias e nada além?</span></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>[Goal]</strong> Posso verificar objetivamente que o resultado está correto?</span></li>
-        </ul>
+
+      <!-- Exemplo de workflow: skill de análise de conteúdo com os 4 princípios -->
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
+        <h4 class="text-sm text-neutral-400 uppercase tracking-wide mb-5 font-semibold">Aplicando os 4 Princípios para criar uma Skill de Análise de Conteúdo</h4>
+        <div class="space-y-4">
+          <div class="flex items-start space-x-4">
+            <div class="bg-blue-500/20 border border-blue-500/30 rounded-lg px-3 py-2 text-sm text-blue-300 font-semibold whitespace-nowrap">🤔 Think</div>
+            <div class="flex-1 bg-dark-700/30 rounded-lg p-3 border border-dark-600">
+              <p class="text-xs text-neutral-300"><strong>Antes de escrever uma linha:</strong> "O que exatamente essa skill precisa fazer? Para qual situação específica?" — Conclusão: analisar posts do Instagram para identificar por que alguns performam 3x mais que outros.</p>
+            </div>
+          </div>
+          <div class="flex justify-start pl-16 text-neutral-600">↓</div>
+          <div class="flex items-start space-x-4">
+            <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-lg px-3 py-2 text-sm text-emerald-300 font-semibold whitespace-nowrap">✂️ Simple</div>
+            <div class="flex-1 bg-dark-700/30 rounded-lg p-3 border border-dark-600">
+              <p class="text-xs text-neutral-300"><strong>Resistir à tentação:</strong> Não criar "módulo de análise semântica" + "motor de NLP" + "sistema de scoring ponderado". Criar: 3 perguntas diretas sobre o conteúdo, resposta em formato de lista, sem mais.</p>
+            </div>
+          </div>
+          <div class="flex justify-start pl-16 text-neutral-600">↓</div>
+          <div class="flex items-start space-x-4">
+            <div class="bg-orange-500/20 border border-orange-500/30 rounded-lg px-3 py-2 text-sm text-orange-300 font-semibold whitespace-nowrap">🔪 Surgical</div>
+            <div class="flex-1 bg-dark-700/30 rounded-lg p-3 border border-dark-600">
+              <p class="text-xs text-neutral-300"><strong>Escopo cirúrgico:</strong> A skill analisa o post fornecido. Não vai buscar dados adicionais não solicitados, não vai sugerir reescrita, não vai comparar com outros posts a menos que explicitamente pedido.</p>
+            </div>
+          </div>
+          <div class="flex justify-start pl-16 text-neutral-600">↓</div>
+          <div class="flex items-start space-x-4">
+            <div class="bg-purple-500/20 border border-purple-500/30 rounded-lg px-3 py-2 text-sm text-purple-300 font-semibold whitespace-nowrap">🎯 Goal</div>
+            <div class="flex-1 bg-dark-700/30 rounded-lg p-3 border border-dark-600">
+              <p class="text-xs text-neutral-300"><strong>Critério verificável:</strong> Output completo quando há exatamente 3 achados, cada um com: (1) o problema identificado, (2) por que impacta performance, (3) uma sugestão de correção específica.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">✓ Fluxo com Karpathy</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Clareza antes da ação</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Solução mínima funcional</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Escopo controlado</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Critérios verificáveis</span></li>
-          </ul>
+
+      <!-- Checklist visual com os 4 princípios -->
+      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
+        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">✅</span> Checklist Karpathy — Antes de Criar Qualquer Skill</h3>
+        <div class="space-y-3">
+          <label class="flex items-center space-x-3 cursor-pointer group">
+            <div class="w-5 h-5 rounded border-2 border-emerald-500/50 bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xs">✓</div>
+            <div>
+              <span class="text-sm font-semibold text-white">[Think]</span>
+              <span class="text-sm text-neutral-300"> Consigo descrever em 1 frase o que essa skill faz e para qual situação específica ela foi criada?</span>
+            </div>
+          </label>
+          <label class="flex items-center space-x-3 cursor-pointer group">
+            <div class="w-5 h-5 rounded border-2 border-emerald-500/50 bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xs">✓</div>
+            <div>
+              <span class="text-sm font-semibold text-white">[Simple]</span>
+              <span class="text-sm text-neutral-300"> A skill tem menos de 30 linhas ou consegue justificar cada linha adicional acima disso?</span>
+            </div>
+          </label>
+          <label class="flex items-center space-x-3 cursor-pointer group">
+            <div class="w-5 h-5 rounded border-2 border-emerald-500/50 bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xs">✓</div>
+            <div>
+              <span class="text-sm font-semibold text-white">[Surgical]</span>
+              <span class="text-sm text-neutral-300"> O escopo da skill está explicitamente delimitado — o que ela faz E o que ela não faz?</span>
+            </div>
+          </label>
+          <label class="flex items-center space-x-3 cursor-pointer group">
+            <div class="w-5 h-5 rounded border-2 border-emerald-500/50 bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-xs">✓</div>
+            <div>
+              <span class="text-sm font-semibold text-white">[Goal]</span>
+              <span class="text-sm text-neutral-300"> Há critérios objetivos de "definition of done" — como saberei que o output está correto?</span>
+            </div>
+          </label>
         </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Fluxo sem Karpathy</h4>
-          <ul class="space-y-3 text-neutral-300">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Ação imediata sem análise</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Soluções complexas por padrão</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mudanças espalhadas sem controle</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Parece bom" como critério</span></li>
-          </ul>
-        </div>
+        <p class="text-xs text-neutral-500 mt-4">Se não conseguir marcar todos os 4, a skill precisa ser refinada antes de ser usada em produção.</p>
       </div>
     </section>
 
@@ -336,27 +696,27 @@
         <div class="space-y-4 mb-8">
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Think Before Coding</strong><span class="text-neutral-400"> — compreender completamente antes de agir elimina retrabalho sistemático</span></div>
+            <div><strong class="text-white">Think Before Coding</strong><span class="text-neutral-400"> — reformule, identifique ambiguidades e declare critério de sucesso antes de qualquer execução. Elimina retrabalho de 60% das tarefas</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Simplicity First</strong><span class="text-neutral-400"> — a solução mais simples é mais fácil de manter, debugar e melhorar</span></div>
+            <div><strong class="text-white">Simplicity First</strong><span class="text-neutral-400"> — skills com 5 regras claras são 3x mais consistentes que skills com 20 regras elaboradas. YAGNI aplicado a skills</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Surgical Changes</strong><span class="text-neutral-400"> — mudar apenas o necessário reduz risco e mantém previsibilidade</span></div>
+            <div><strong class="text-white">Surgical Changes</strong><span class="text-neutral-400"> — "PROIBIDO sem permissão: reorganizar, refatorar, melhorar partes não mencionadas". Veja o caso do Rafael que perdeu um split test</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Goal-Driven Execution</strong><span class="text-neutral-400"> — metas verificáveis são o único critério objetivo de sucesso</span></div>
+            <div><strong class="text-white">Goal-Driven Execution</strong><span class="text-neutral-400"> — critérios verificáveis (6 items objetivos) vs meta vaga ("seja persuasivo"). O Claude decide o que "bom" significa sem critérios</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">O claude.md</strong><span class="text-neutral-400"> codifica os princípios para aplicação automática em todo o projeto</span></div>
+            <div><strong class="text-white">O CLAUDE.md completo</strong><span class="text-neutral-400"> codifica os 4 princípios para aplicação automática — fica na raiz do projeto ou em ~/.claude/ para todos os projetos</span></div>
           </div>
           <div class="flex items-start space-x-3">
             <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Checklist Karpathy</strong><span class="text-neutral-400"> transforma princípios em rituais de verificação concretos e repetíveis</span></div>
+            <div><strong class="text-white">Checklist Karpathy</strong><span class="text-neutral-400"> — 4 perguntas obrigatórias antes de criar qualquer skill: consegue descrever em 1 frase? menos de 30 linhas? escopo delimitado? definition of done?</span></div>
           </div>
         </div>
         <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
