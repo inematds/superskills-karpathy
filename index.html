@@ -162,6 +162,78 @@
   <!-- TRILHAS -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
+    <!-- O PROBLEMA -->
+    <section class="mb-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold mb-4">O Problema</h2>
+        <p class="text-neutral-400 max-w-xl mx-auto">A maioria das pessoas usa o Claude Code assim — e desperdiça o potencial inteiro da ferramenta.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Skill fraca -->
+        <div class="bg-dark-800 rounded-xl border border-red-500/20 p-6">
+          <div class="flex items-center space-x-2 mb-4">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span class="text-red-400 text-sm font-semibold uppercase tracking-wide">Skill típica (fraca)</span>
+          </div>
+          <pre class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-300 overflow-x-auto leading-relaxed"><code><span class="text-neutral-500"># skill: criar-post.md</span>
+
+Você é um especialista em conteúdo.
+Crie um post de blog sobre o tema
+que o usuário solicitar.</code></pre>
+        </div>
+        <!-- Resultado medíocre -->
+        <div class="bg-dark-800 rounded-xl border border-red-500/20 p-6">
+          <div class="flex items-center space-x-2 mb-4">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span class="text-red-400 text-sm font-semibold uppercase tracking-wide">Resultado gerado</span>
+          </div>
+          <div class="bg-dark-900 rounded-lg p-4 text-sm text-neutral-400 leading-relaxed space-y-2">
+            <p class="font-semibold text-neutral-300">Título: 5 Dicas de Marketing para Seu Negócio</p>
+            <p>O marketing é fundamental para qualquer negócio. Neste artigo, vamos explorar cinco estratégias essenciais que você pode aplicar...</p>
+            <p class="text-neutral-500 italic">— Genérico. Sem dados. Sem voz. Sem diferencial.</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <p class="text-lg font-semibold text-neutral-300 bg-dark-800 border border-dark-600 inline-block px-6 py-3 rounded-xl">
+          "Skills assim não são ativos. São prompts salvos em arquivo."
+        </p>
+      </div>
+    </section>
+
+    <!-- A SOLUÇÃO -->
+    <section class="mb-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold mb-4">A Solução</h2>
+        <p class="text-neutral-400 max-w-xl mx-auto">Uma Super Skill tem quatro componentes que trabalham juntos para gerar resultados profissionais e consistentes.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row items-stretch gap-0 sm:gap-0 overflow-hidden rounded-xl border border-emerald-500/20">
+        <div class="flex-1 bg-emerald-500/10 border-b sm:border-b-0 sm:border-r border-emerald-500/20 p-5 flex flex-col items-center text-center">
+          <span class="text-3xl mb-3">🎯</span>
+          <h4 class="font-bold text-emerald-400 mb-1">Objetivo Claro</h4>
+          <p class="text-neutral-400 text-xs leading-relaxed">Escopo definido, audiência conhecida, critério de sucesso verificável</p>
+        </div>
+        <div class="hidden sm:flex items-center px-2 text-emerald-500/50 text-2xl font-light">→</div>
+        <div class="flex-1 bg-emerald-500/10 border-b sm:border-b-0 sm:border-r border-emerald-500/20 p-5 flex flex-col items-center text-center">
+          <span class="text-3xl mb-3">🔧</span>
+          <h4 class="font-bold text-emerald-400 mb-1">Ferramentas + Dados</h4>
+          <p class="text-neutral-400 text-xs leading-relaxed">APIs, arquivos externos e fontes reais injetados no contexto da skill</p>
+        </div>
+        <div class="hidden sm:flex items-center px-2 text-emerald-500/50 text-2xl font-light">→</div>
+        <div class="flex-1 bg-emerald-500/10 border-b sm:border-b-0 sm:border-r border-emerald-500/20 p-5 flex flex-col items-center text-center">
+          <span class="text-3xl mb-3">🧠</span>
+          <h4 class="font-bold text-emerald-400 mb-1">Memory OS</h4>
+          <p class="text-neutral-400 text-xs leading-relaxed">Decisões, aprendizados e feedbacks persistidos entre execuções</p>
+        </div>
+        <div class="hidden sm:flex items-center px-2 text-emerald-500/50 text-2xl font-light">→</div>
+        <div class="flex-1 bg-emerald-500/10 p-5 flex flex-col items-center text-center">
+          <span class="text-3xl mb-3">🔄</span>
+          <h4 class="font-bold text-emerald-400 mb-1">Ciclo de Melhoria</h4>
+          <p class="text-neutral-400 text-xs leading-relaxed">Cada uso retroalimenta a skill, tornando-a mais precisa ao longo do tempo</p>
+        </div>
+      </div>
+    </section>
+
     <div class="text-center mb-12">
       <h2 class="text-3xl font-bold mb-4">Trilhas do Curso</h2>
       <p class="text-neutral-400">Três trilhas progressivas para dominar a criação de Super Skills</p>
@@ -175,11 +247,12 @@
           <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full">TRILHA 1</span>
           <span class="text-xs text-neutral-500">Iniciante</span>
         </div>
-        <h3 class="text-xl font-bold mb-3 group-hover:text-emerald-400 transition-colors">📚 Fundamentos</h3>
-        <p class="text-neutral-400 text-sm mb-6">
+        <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">📚 Fundamentos</h3>
+        <p class="text-emerald-400/80 text-xs mb-3 italic">Semana 1: você entende por que 90% das skills falham</p>
+        <p class="text-neutral-400 text-sm mb-4">
           Entenda o problema das skills comuns, a base do método Karpathy e a diferença fundamental entre utility skills e super skills.
         </p>
-        <div class="flex flex-wrap gap-4 mb-6">
+        <div class="flex flex-wrap gap-4 mb-4">
           <div class="text-center">
             <div class="text-xl font-bold text-emerald-400">3</div>
             <div class="text-xs text-neutral-500">Módulos</div>
@@ -192,6 +265,14 @@
             <div class="text-xl font-bold text-emerald-400">~1h30</div>
             <div class="text-xs text-neutral-500">Duração</div>
           </div>
+        </div>
+        <div class="mb-4 border-t border-dark-600 pt-4">
+          <p class="text-xs text-neutral-500 mb-2 font-semibold uppercase tracking-wide">O que você vai construir:</p>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">→</span><span>Diagnóstico das suas skills atuais com checklist de falhas</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">→</span><span>Primeiro <code class="bg-dark-700 px-1 rounded text-emerald-300">claude.md</code> com os 4 princípios aplicados</span></li>
+            <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-0.5">→</span><span>Inventário classificado: utility vs. super skill</span></li>
+          </ul>
         </div>
         <ul class="space-y-1 text-sm text-neutral-400">
           <li class="flex items-center space-x-2"><span class="text-emerald-400">•</span><span>1.1 O Problema das Skills Comuns</span></li>
@@ -206,11 +287,12 @@
           <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full">TRILHA 2</span>
           <span class="text-xs text-neutral-500">Intermediário</span>
         </div>
-        <h3 class="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">⚙️ Os 4 Pilares</h3>
-        <p class="text-neutral-400 text-sm mb-6">
+        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">⚙️ Os 4 Pilares</h3>
+        <p class="text-blue-400/80 text-xs mb-3 italic">Semana 2–3: você constrói a estrutura de uma skill profissional</p>
+        <p class="text-neutral-400 text-sm mb-4">
           Domine os quatro pilares que sustentam toda super skill: criação correta, ferramentas e dados, Memory OS e ciclo de refinamento.
         </p>
-        <div class="flex flex-wrap gap-4 mb-6">
+        <div class="flex flex-wrap gap-4 mb-4">
           <div class="text-center">
             <div class="text-xl font-bold text-blue-400">4</div>
             <div class="text-xs text-neutral-500">Módulos</div>
@@ -223,6 +305,14 @@
             <div class="text-xl font-bold text-blue-400">~2h20</div>
             <div class="text-xs text-neutral-500">Duração</div>
           </div>
+        </div>
+        <div class="mb-4 border-t border-dark-600 pt-4">
+          <p class="text-xs text-neutral-500 mb-2 font-semibold uppercase tracking-wide">O que você vai construir:</p>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">→</span><span>Skill com ferramentas externas integradas via WebFetch</span></li>
+            <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">→</span><span>Sistema de memória com <code class="bg-dark-700 px-1 rounded text-blue-300">memory-os.md</code> funcional</span></li>
+            <li class="flex items-start space-x-2"><span class="text-blue-400 mt-0.5">→</span><span>Pipeline de refinamento com feedback estruturado</span></li>
+          </ul>
         </div>
         <ul class="space-y-1 text-sm text-neutral-400">
           <li class="flex items-center space-x-2"><span class="text-blue-400">•</span><span>2.1 Criando a Skill Corretamente</span></li>
@@ -238,11 +328,12 @@
           <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-semibold rounded-full">TRILHA 3</span>
           <span class="text-xs text-neutral-500">Avançado</span>
         </div>
-        <h3 class="text-xl font-bold mb-3 group-hover:text-purple-400 transition-colors">🚀 Na Prática</h3>
-        <p class="text-neutral-400 text-sm mb-6">
+        <h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">🚀 Na Prática</h3>
+        <p class="text-purple-400/80 text-xs mb-3 italic">Semana 4: você sai com um portfólio de super skills rodando</p>
+        <p class="text-neutral-400 text-sm mb-4">
           Coloque tudo em prática com o Signal Dashboard real e construa seu portfólio completo de super skills do zero.
         </p>
-        <div class="flex flex-wrap gap-4 mb-6">
+        <div class="flex flex-wrap gap-4 mb-4">
           <div class="text-center">
             <div class="text-xl font-bold text-purple-400">2</div>
             <div class="text-xs text-neutral-500">Módulos</div>
@@ -256,6 +347,14 @@
             <div class="text-xs text-neutral-500">Duração</div>
           </div>
         </div>
+        <div class="mb-4 border-t border-dark-600 pt-4">
+          <p class="text-xs text-neutral-500 mb-2 font-semibold uppercase tracking-wide">O que você vai construir:</p>
+          <ul class="space-y-1 text-xs text-neutral-400">
+            <li class="flex items-start space-x-2"><span class="text-purple-400 mt-0.5">→</span><span>Signal Dashboard completo com dados de mercado reais</span></li>
+            <li class="flex items-start space-x-2"><span class="text-purple-400 mt-0.5">→</span><span>Portfólio pessoal com 3 a 6 super skills prontas</span></li>
+            <li class="flex items-start space-x-2"><span class="text-purple-400 mt-0.5">→</span><span>Rotina de manutenção e evolução das skills ao longo do tempo</span></li>
+          </ul>
+        </div>
         <ul class="space-y-1 text-sm text-neutral-400">
           <li class="flex items-center space-x-2"><span class="text-purple-400">•</span><span>3.1 Signal Dashboard na Prática</span></li>
           <li class="flex items-center space-x-2"><span class="text-purple-400">•</span><span>3.2 Construindo Suas Super Skills</span></li>
@@ -263,6 +362,63 @@
       </a>
 
     </div>
+
+    <!-- O QUE VOCÊ VAI CONSTRUIR -->
+    <section class="mt-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold mb-4">O que você vai construir</h2>
+        <p class="text-neutral-400 max-w-xl mx-auto">Ao final do curso, você terá skills reais que já estão trabalhando para você.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/30 transition-colors">
+          <div class="text-2xl mb-3">🎯</div>
+          <h4 class="font-bold mb-1">Signal Dashboard</h4>
+          <p class="text-neutral-400 text-sm">Monitora tendências de mercado antes que a concorrência perceba</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/30 transition-colors">
+          <div class="text-2xl mb-3">📝</div>
+          <h4 class="font-bold mb-1">Content Strategy</h4>
+          <p class="text-neutral-400 text-sm">Gera pauta semanal de conteúdo com dados reais do seu canal</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/30 transition-colors">
+          <div class="text-2xl mb-3">📊</div>
+          <h4 class="font-bold mb-1">Performance Analyzer</h4>
+          <p class="text-neutral-400 text-sm">Analisa métricas com contexto estratégico e recomendações acionáveis</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/30 transition-colors">
+          <div class="text-2xl mb-3">💬</div>
+          <h4 class="font-bold mb-1">Sponsor Response</h4>
+          <p class="text-neutral-400 text-sm">Responde patrocinadores com a voz e os valores do seu negócio</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/30 transition-colors">
+          <div class="text-2xl mb-3">🔍</div>
+          <h4 class="font-bold mb-1">Trend Spotter</h4>
+          <p class="text-neutral-400 text-sm">Identifica oportunidades emergentes antes que virem commodity</p>
+        </div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5 hover:border-emerald-500/30 transition-colors">
+          <div class="text-2xl mb-3">📋</div>
+          <h4 class="font-bold mb-1">Daily Brief</h4>
+          <p class="text-neutral-400 text-sm">Brief executivo personalizado gerado automaticamente todo dia</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTEMUNHO -->
+    <section class="mt-16">
+      <div class="bg-dark-800 rounded-xl border border-dark-600 p-8 relative">
+        <div class="text-5xl text-emerald-500/20 font-serif leading-none mb-4">"</div>
+        <blockquote class="text-lg text-neutral-300 leading-relaxed mb-6 max-w-3xl">
+          Antes eu usava o Claude como um editor glorificado. Depois do curso, tenho 6 super skills que trabalham por mim enquanto durmo. Minha produção de conteúdo triplicou sem eu passar mais tempo na frente do computador.
+        </blockquote>
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-sm">CM</div>
+          <div>
+            <p class="font-semibold text-sm">Carla Mendes</p>
+            <p class="text-neutral-500 text-xs">Criadora de conteúdo — 200k seguidores</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- O Método Karpathy -->
     <div class="mt-16 bg-dark-800 rounded-xl border border-dark-600 p-8">
